@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" fill="none" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <linearGradient id="fbFooterWordGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#F5C518" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="fbFooterStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#F5C518" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <text x="600" y="146" text-anchor="middle" fill="url(#fbFooterWordGrad)" stroke="url(#fbFooterStroke)" stroke-width="1.4" font-family="'Anton', 'Impact', sans-serif" font-size="162" letter-spacing="14" textLength="1140" lengthAdjust="spacingAndGlyphs">FERRO BRUTO</text>
+</svg>

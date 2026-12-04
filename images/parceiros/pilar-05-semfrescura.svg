@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140" fill="none">
+  <path d="M100 19L114 25V36C114 44.5 108 51 100 54C92 51 86 44.5 86 36V25L100 19Z" stroke="#F5C518" stroke-width="2.5"/><path d="M94 36L98 40L106 32" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="100" y="84" text-anchor="middle" fill="#FFFFFF" font-family="'Anton', 'Impact', sans-serif" font-size="18" letter-spacing="1.2">SEM FRESCURA</text>
+  <text x="100" y="106" text-anchor="middle" fill="#F5C518" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.3">FOCO NO RESULTADO</text>
+</svg>

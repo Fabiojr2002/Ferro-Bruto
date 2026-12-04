@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140" fill="none">
+  <path d="M100 18C105 27 113 31 113 40C113 47 107 53 100 53C93 53 87 47 87 40C87 34 91 30 94 26C95 30 98 31 100 28C101 25 100 21 100 18Z" stroke="#F5C518" stroke-width="2.6" fill="#F5C518" fill-opacity="0.2"/>
+  <text x="100" y="84" text-anchor="middle" fill="#FFFFFF" font-family="'Anton', 'Impact', sans-serif" font-size="18" letter-spacing="1.2">AULAS DE DANÇA</text>
+  <text x="100" y="106" text-anchor="middle" fill="#F5C518" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.3">RITMOS & ENERGIA</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg width="45" height="45" viewBox="0 0 45 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Anilha estilizada Ferro Bruto para a faixa Marquee -->
+  <circle cx="22.5" cy="22.5" r="19" stroke="#0A0A0C" stroke-width="5.5"/>
+  <circle cx="22.5" cy="22.5" r="6" fill="#0A0A0C"/>
+  <path d="M22.5 5V11M22.5 34V40M5 22.5H11M34 22.5H40" stroke="#0A0A0C" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

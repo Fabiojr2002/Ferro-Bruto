@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" width="280" height="220" fill="none">
+  <defs>
+    <linearGradient id="fbNotchFill" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#35312A" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#191716" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0A0A0C" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="fbNotchStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4D2" stop-opacity="0.48"/>
+      <stop offset="45%" stop-color="#F5C518" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <!-- Forma original com recorte arredondado no canto superior direito -->
+  <path d="M 32 1.5
+           H 194
+           C 210 1.5, 220 11, 222 27
+           L 223 36
+           C 225 51, 235 60, 250 61
+           L 256 61.5
+           C 270 62.5, 278.5 72, 278.5 87
+           V 188
+           C 278.5 205, 265 218.5, 248 218.5
+           H 32
+           C 15 218.5, 1.5 205, 1.5 188
+           V 32
+           C 1.5 15, 15 1.5, 32 1.5 Z"
+        fill="url(#fbNotchFill)"
+        stroke="url(#fbNotchStroke)"
+        stroke-width="1.6"/>
+</svg>

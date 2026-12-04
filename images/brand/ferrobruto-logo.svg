@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 72" width="348" height="72" fill="none">
+  <defs>
+    <linearGradient id="fbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF066"/>
+      <stop offset="48%" stop-color="#F5C518"/>
+      <stop offset="100%" stop-color="#D4A008"/>
+    </linearGradient>
+    <path id="fbArchText" d="M 18 25 Q 48 11 78 25" />
+  </defs>
+
+  <!-- Logo Oficial Ferro Bruto (Barra Curvada + Atleta Levantando + Nome Arqueado) -->
+  <g transform="translate(2, 6)">
+    <!-- Texto arqueado FERRO BRUTO acima da barra -->
+    <text fill="url(#fbGold)" font-family="'Anton', 'Impact', sans-serif" font-size="8.6" font-weight="700" letter-spacing="0.9">
+      <textPath href="#fbArchText" startOffset="50%" text-anchor="middle">FERRO BRUTO</textPath>
+    </text>
+
+    <!-- Barra curvada sob carga -->
+    <path d="M 18 32 Q 48 20 78 32" stroke="url(#fbGold)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+
+    <!-- Anilhas Esquerda (inclinadas acompanhando a curvatura) -->
+    <g transform="translate(15, 33) rotate(-14)">
+      <rect x="-3.5" y="-17" width="7.2" height="34" rx="3.4" fill="url(#fbGold)"/>
+      <rect x="-10" y="-12" width="5.2" height="24" rx="2.4" fill="url(#fbGold)"/>
+      <rect x="-13.6" y="-4.5" width="2.8" height="9" rx="1.2" fill="url(#fbGold)"/>
+    </g>
+
+    <!-- Anilhas Direita (inclinadas acompanhando a curvatura) -->
+    <g transform="translate(81, 33) rotate(14)">
+      <rect x="-3.7" y="-17" width="7.2" height="34" rx="3.4" fill="url(#fbGold)"/>
+      <rect x="4.8" y="-12" width="5.2" height="24" rx="2.4" fill="url(#fbGold)"/>
+      <rect x="10.8" y="-4.5" width="2.8" height="9" rx="1.2" fill="url(#fbGold)"/>
+    </g>
+
+    <!-- Atleta estilizado sustentando a barra -->
+    <circle cx="48" cy="31.5" r="3.4" fill="url(#fbGold)"/>
+    <path d="M 38.5 29.5 Q 42 35.5 45.6 38.2 L 45.6 54.5" stroke="url(#fbGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M 57.5 29.5 Q 54 35.5 50.4 38.2 L 50.4 59" stroke="url(#fbGold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+
+  <!-- Tipografia Oficial da Barra de Navegação (mantida ao lado) -->
+  <text x="106" y="36" fill="#FFFFFF" font-family="'Anton', 'Impact', sans-serif" font-size="30" letter-spacing="1.8">FERRO <tspan fill="url(#fbGold)">BRUTO</tspan></text>
+  <text x="108" y="54" fill="rgba(255,255,255,0.72)" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="700" letter-spacing="3.8">ACADEMIA • SÃO PAULO</text>
+</svg>

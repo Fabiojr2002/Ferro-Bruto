@@ -1,0 +1,22 @@
+<svg width="172" height="160" viewBox="0 0 172 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Semicírculo superior dourado no padrão exato da Alvo02 -->
+  <path d="M171.974 85.9871C171.974 74.6951 169.75 63.5137 165.429 53.0812C161.107 42.6488 154.774 33.1697 146.789 25.185C138.804 17.2004 129.325 10.8666 118.893 6.54537C108.46 2.22412 97.279 0 85.9871 0C74.6951 0 63.5137 2.22412 53.0812 6.54538C42.6488 10.8666 33.1697 17.2004 25.185 25.185C17.2004 33.1697 10.8666 42.6488 6.54537 53.0812C2.22412 63.5137 0 74.6951 0 85.9871L85.9871 85.9871H171.974Z" fill="#F5C518"/>
+  <!-- Círculo translúcido com aro luminoso -->
+  <path d="M85.9863 13.7075C125.905 13.7075 158.266 46.068 158.267 85.9868C158.267 125.906 125.905 158.267 85.9863 158.267C46.0675 158.267 13.707 125.906 13.707 85.9868C13.7072 46.0681 46.0677 13.7077 85.9863 13.7075Z" fill="url(#fbExpFill)" fill-opacity="0.16" stroke="url(#fbExpStroke)" stroke-width="2"/>
+  <!-- Número grande de destaque -->
+  <text x="86" y="88" fill="#FFFFFF" font-family="'Anton', 'Impact', sans-serif" font-size="90" text-anchor="middle" letter-spacing="1" style="filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));">5+</text>
+  <!-- Legenda inferior -->
+  <text x="86" y="114" fill="#FFFFFF" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" letter-spacing="1.2">ANOS DE</text>
+  <text x="86" y="129" fill="#FFFFFF" font-family="'Inter Tight', sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" letter-spacing="0.8">EXPERI&#202;NCIA</text>
+  <defs>
+    <linearGradient id="fbExpFill" x1="86" y1="13" x2="64" y2="150" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="0.55" stop-color="#121214" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#121214" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="fbExpStroke" x1="88" y1="13" x2="122" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF2C2" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+</svg>
