@@ -145,9 +145,12 @@
       text-decoration: none;
       white-space: nowrap;
       transition: all 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .back-home-btn:hover {
+    .back-home-btn:hover,
+    .back-home-btn:active,
+    .back-home-btn.is-touch-hover {
       background: rgba(255, 255, 255, 0.12);
       border-color: rgba(245, 197, 24, 0.45);
       transform: translateY(-1px);
@@ -159,8 +162,11 @@
       color: #25d366;
     }
 
-    .back-home-btn.btn-wa:hover {
+    .back-home-btn.btn-wa:hover,
+    .back-home-btn.btn-wa:active,
+    .back-home-btn.btn-wa.is-touch-hover {
       background: rgba(37, 211, 102, 0.24);
+      border-color: rgba(37, 211, 102, 0.72);
       color: #4ade80;
     }
 
@@ -338,12 +344,16 @@
       position: relative;
       user-select: none;
       min-width: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .modality-option:hover {
+    .modality-option:hover,
+    .modality-option:active,
+    .modality-option.is-touch-hover {
       background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(245, 197, 24, 0.45);
+      border-color: rgba(245, 197, 24, 0.55);
       transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(245, 197, 24, 0.14);
     }
 
     .modality-option.selected {
@@ -440,11 +450,14 @@
       cursor: pointer;
       transition: all 0.2s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .date-card-btn:hover {
+    .date-card-btn:hover,
+    .date-card-btn:active,
+    .date-card-btn.is-touch-hover {
       background: rgba(255, 255, 255, 0.07);
-      border-color: rgba(245, 197, 24, 0.45);
+      border-color: rgba(245, 197, 24, 0.55);
       transform: translateY(-2px);
     }
 
@@ -539,10 +552,13 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .period-tab-btn.active,
-    .period-tab-btn:hover {
+    .period-tab-btn:hover,
+    .period-tab-btn:active,
+    .period-tab-btn.is-touch-hover {
       background: rgba(245, 197, 24, 0.18);
       border-color: var(--primary);
       color: #fde047;
@@ -564,11 +580,14 @@
       cursor: pointer;
       transition: all 0.2s ease;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .time-pill-btn:hover:not(.disabled) {
+    .time-pill-btn:hover:not(.disabled),
+    .time-pill-btn:active:not(.disabled),
+    .time-pill-btn.is-touch-hover:not(.disabled) {
       background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(245, 197, 24, 0.55);
+      border-color: rgba(245, 197, 24, 0.65);
       transform: translateY(-2px);
     }
 
@@ -687,10 +706,15 @@
       transition: all 0.2s ease;
       display: block;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .exp-radio-label:hover {
-      border-color: rgba(245, 197, 24, 0.45);
+    .exp-radio-label:hover,
+    .exp-radio-label:active,
+    .exp-radio-label.is-touch-hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(245, 197, 24, 0.55);
+      transform: translateY(-1px);
     }
 
     .exp-radio-label input {
@@ -760,11 +784,14 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .confirm-booking-btn:hover {
+    .confirm-booking-btn:hover,
+    .confirm-booking-btn:active,
+    .confirm-booking-btn.is-touch-hover {
       transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(245, 197, 24, 0.5);
+      box-shadow: 0 14px 34px rgba(245, 197, 24, 0.55);
       background: linear-gradient(135deg, #fde047 0%, #f5c518 100%);
     }
 
@@ -1128,11 +1155,15 @@
       box-shadow: 0 8px 22px rgba(37, 211, 102, 0.34);
       transition: all 0.22s ease;
       width: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .whatsapp-confirm-btn:hover {
+    .whatsapp-confirm-btn:hover,
+    .whatsapp-confirm-btn:active,
+    .whatsapp-confirm-btn.is-touch-hover {
       transform: translateY(-2px);
       background: #2ce370;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.48);
     }
 
     .close-modal-btn {
@@ -1146,10 +1177,14 @@
       cursor: pointer;
       width: 100%;
       transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .close-modal-btn:hover {
-      background: rgba(255, 255, 255, 0.09);
+    .close-modal-btn:hover,
+    .close-modal-btn:active,
+    .close-modal-btn.is-touch-hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(245, 197, 24, 0.4);
       color: #ffffff;
     }
 
@@ -1171,6 +1206,15 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 16px;
       padding: 18px;
+      transition: border-color 0.22s ease, background 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sched-faq-card:hover,
+    .sched-faq-card:active,
+    .sched-faq-card.is-touch-hover {
+      background: rgba(255, 255, 255, 0.055);
+      border-color: rgba(245, 197, 24, 0.38);
     }
 
     .sched-faq-card h4 {
@@ -1349,6 +1393,16 @@
         cursor: pointer;
         transition: all 0.2s ease;
         min-width: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mw-tab-btn:hover,
+      .mw-tab-btn:active,
+      .mw-tab-btn.is-touch-hover {
+        background: rgba(245, 197, 24, 0.14);
+        border-color: rgba(245, 197, 24, 0.65);
+        color: #fde047;
+        transform: translateY(-1px);
       }
 
       .mw-tab-num {
@@ -1430,6 +1484,17 @@
         font-weight: 700;
         cursor: pointer;
         flex-shrink: 0;
+        transition: all 0.22s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wizard-btn-prev:hover,
+      .wizard-btn-prev:active,
+      .wizard-btn-prev.is-touch-hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(245, 197, 24, 0.5);
+        color: #ffffff;
+        transform: translateY(-1px);
       }
 
       .wizard-btn-next {
@@ -1448,6 +1513,16 @@
         cursor: pointer;
         flex: 1;
         box-shadow: 0 6px 18px rgba(245, 197, 24, 0.34);
+        transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wizard-btn-next:hover,
+      .wizard-btn-next:active,
+      .wizard-btn-next.is-touch-hover {
+        background: linear-gradient(135deg, #fde047 0%, #f5c518 100%);
+        box-shadow: 0 10px 26px rgba(245, 197, 24, 0.52);
+        transform: translateY(-2px);
       }
     }
 
@@ -2508,6 +2583,118 @@ Podem confirmar minha vaga e me passar as orientações para o treino?`;
       document.getElementById("success-modal").classList.remove("open");
       window.location.href = "./index.html";
     }
+  </script>
+
+  <!-- Touch-Slide Hover Controller (100% passivo — replica hover ao deslizar o dedo sem clicar e sem travar scroll) -->
+  <script id="fb-touch-hover-controller">
+    (function () {
+      var BTN_SELECTOR = [
+        '.back-home-btn',
+        '.mw-tab-btn',
+        '.modality-option',
+        '.date-card-btn',
+        '.period-tab-btn',
+        '.time-pill-btn:not(.disabled)',
+        '.exp-radio-label',
+        '.wizard-btn-prev',
+        '.wizard-btn-next',
+        '.confirm-booking-btn',
+        '.whatsapp-confirm-btn',
+        '.close-modal-btn',
+        '.sched-faq-card'
+      ].join(',');
+
+      var activeEl = null;
+      var releaseTimer = null;
+      var didMove = false;
+      var startX = 0;
+      var startY = 0;
+      var rafId = 0;
+      var pendingX = 0;
+      var pendingY = 0;
+
+      function clearActive() {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = null;
+        }
+        if (activeEl) {
+          activeEl.classList.remove('is-touch-hover');
+          activeEl = null;
+        }
+      }
+
+      function setActive(el) {
+        if (releaseTimer) {
+          clearTimeout(releaseTimer);
+          releaseTimer = null;
+        }
+        if (activeEl === el) return;
+        if (activeEl) activeEl.classList.remove('is-touch-hover');
+        activeEl = el || null;
+        if (activeEl) activeEl.classList.add('is-touch-hover');
+      }
+
+      function findTarget(node) {
+        if (!node || !node.closest) return null;
+        return node.closest(BTN_SELECTOR);
+      }
+
+      function processMove() {
+        rafId = 0;
+        var hit = document.elementFromPoint(pendingX, pendingY);
+        var btn = findTarget(hit);
+        setActive(btn);
+      }
+
+      document.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        var t = e.touches[0];
+        didMove = false;
+        startX = t.clientX;
+        startY = t.clientY;
+        var btn = findTarget(e.target);
+        setActive(btn);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        var t = e.touches[0];
+        if (!didMove && (Math.abs(t.clientX - startX) > 6 || Math.abs(t.clientY - startY) > 6)) {
+          didMove = true;
+        }
+        pendingX = t.clientX;
+        pendingY = t.clientY;
+        if (!rafId) {
+          rafId = requestAnimationFrame(processMove);
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        if (!activeEl) return;
+        var elToClear = activeEl;
+        var delay = didMove ? 60 : 180;
+        releaseTimer = setTimeout(function () {
+          elToClear.classList.remove('is-touch-hover');
+          if (activeEl === elToClear) activeEl = null;
+          releaseTimer = null;
+        }, delay);
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', function () {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        clearActive();
+      }, { passive: true });
+
+      window.addEventListener('pagehide', clearActive, { passive: true });
+    })();
   </script>
 </body>
 

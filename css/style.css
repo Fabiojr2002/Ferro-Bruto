@@ -3688,7 +3688,9 @@ p {
   outline: none;
 }
 
-.carousel-3d-nav-btn:hover {
+.carousel-3d-nav-btn:hover,
+.carousel-3d-nav-btn:active,
+.carousel-3d-nav-btn.is-touch-hover {
   background: #f5c518;
   color: #0a0a0c;
   border-color: #f5c518;
@@ -3730,7 +3732,9 @@ p {
   outline: none;
 }
 
-.carousel-3d-dot:hover {
+.carousel-3d-dot:hover,
+.carousel-3d-dot:active,
+.carousel-3d-dot.is-touch-hover {
   background: rgba(245, 197, 24, 0.65);
 }
 
@@ -3855,7 +3859,9 @@ p {
   outline: none;
 }
 
-.gallery-lightbox-close:hover {
+.gallery-lightbox-close:hover,
+.gallery-lightbox-close:active,
+.gallery-lightbox-close.is-touch-hover {
   background: #f5c518;
   color: #0a0a0c;
   border-color: #f5c518;
@@ -3890,7 +3896,9 @@ p {
   outline: none;
 }
 
-.gallery-lightbox-nav:hover {
+.gallery-lightbox-nav:hover,
+.gallery-lightbox-nav:active,
+.gallery-lightbox-nav.is-touch-hover {
   background: #f5c518;
   color: #0a0a0c;
   border-color: #f5c518;
@@ -8608,7 +8616,8 @@ html, body {
   min-height: 550px !important;
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), filter 0.32s ease !important;
 }
-.pricing-single-card:hover {
+.pricing-single-card:hover,
+.pricing-single-card.is-touch-hover {
   transform: translateY(-6px) !important;
 }
 .pricing-single-card .price-bg-image-wrap {
@@ -8699,6 +8708,86 @@ html, body {
   background-color: #f5c518 !important;
 }
 
+/* Efeitos visuais dos botões de Planos e Sobre (Desktop hover + Mobile touch-slide) */
+.pricing-button {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+}
+.pricing-button .button-bg {
+  transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.35s ease;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.pricing-button .primary-button-text,
+.pricing-button .primary-button-text-bottom {
+  transition: transform 0.38s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s ease;
+}
+.pricing-button .button-arrow-wrap {
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease;
+}
+.pricing-button .button-icon {
+  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pricing-button:hover,
+.pricing-button:active,
+.pricing-button.is-touch-hover {
+  transform: translateY(-2px);
+  border-color: #f5c518 !important;
+  box-shadow: 0 12px 28px rgba(245, 197, 24, 0.34);
+}
+.pricing-button:hover .button-bg,
+.pricing-button:active .button-bg,
+.pricing-button.is-touch-hover .button-bg {
+  opacity: 1 !important;
+  transform: scale(30) !important;
+}
+.pricing-button:hover .primary-button-text,
+.pricing-button:active .primary-button-text,
+.pricing-button.is-touch-hover .primary-button-text,
+.pricing-button:hover .primary-button-text-bottom,
+.pricing-button:active .primary-button-text-bottom,
+.pricing-button.is-touch-hover .primary-button-text-bottom {
+  transform: translateY(-100%) !important;
+  color: #0a0a0c !important;
+}
+.pricing-button:hover .button-arrow-wrap,
+.pricing-button:active .button-arrow-wrap,
+.pricing-button.is-touch-hover .button-arrow-wrap {
+  background-color: #0a0a0c !important;
+  transform: scale(1.06) !important;
+}
+.pricing-button:hover .button-icon,
+.pricing-button:active .button-icon,
+.pricing-button.is-touch-hover .button-icon {
+  transform: translate(2px, -2px) rotate(12deg) !important;
+  filter: brightness(0) invert(1) !important;
+}
+.pricing-single-card.fb-featured-card .pricing-button.white:hover,
+.pricing-single-card.fb-featured-card .pricing-button.white:active,
+.pricing-single-card.fb-featured-card .pricing-button.white.is-touch-hover {
+  background-color: #ffffff !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+.pricing-single-card.fb-featured-card .pricing-button.white:hover .button-bg,
+.pricing-single-card.fb-featured-card .pricing-button.white:active .button-bg,
+.pricing-single-card.fb-featured-card .pricing-button.white.is-touch-hover .button-bg {
+  background-color: #ffffff !important;
+}
+.pricing-single-card.fb-featured-card .pricing-button.white:hover .primary-button-text,
+.pricing-single-card.fb-featured-card .pricing-button.white:active .primary-button-text,
+.pricing-single-card.fb-featured-card .pricing-button.white.is-touch-hover .primary-button-text,
+.pricing-single-card.fb-featured-card .pricing-button.white:hover .primary-button-text-bottom,
+.pricing-single-card.fb-featured-card .pricing-button.white:active .primary-button-text-bottom,
+.pricing-single-card.fb-featured-card .pricing-button.white.is-touch-hover .primary-button-text-bottom {
+  color: #0a0a0c !important;
+}
+.pricing-single-card.fb-featured-card .pricing-button.white:hover .button-arrow-wrap,
+.pricing-single-card.fb-featured-card .pricing-button.white:active .button-arrow-wrap,
+.pricing-single-card.fb-featured-card .pricing-button.white.is-touch-hover .button-arrow-wrap {
+  background-color: #0a0a0c !important;
+}
+
 /* ========================================================
    From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-chicken-53
    MIT License, Copyright (c) gharsh11032000 (Harsh Gupta)
@@ -8727,6 +8816,7 @@ html, body {
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -8768,34 +8858,45 @@ html, body {
   transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.fb-uiv-animated-btn:hover {
+.fb-uiv-animated-btn:hover,
+.fb-uiv-animated-btn:active,
+.fb-uiv-animated-btn.is-touch-hover {
   box-shadow: 0 0 0 12px transparent;
   color: #0a0a0c;
   border-radius: 12px;
 }
 
-.fb-uiv-animated-btn:hover .fb-uiv-arr-1 {
+.fb-uiv-animated-btn:hover .fb-uiv-arr-1,
+.fb-uiv-animated-btn:active .fb-uiv-arr-1,
+.fb-uiv-animated-btn.is-touch-hover .fb-uiv-arr-1 {
   right: -25%;
 }
 
-.fb-uiv-animated-btn:hover .fb-uiv-arr-2 {
+.fb-uiv-animated-btn:hover .fb-uiv-arr-2,
+.fb-uiv-animated-btn:active .fb-uiv-arr-2,
+.fb-uiv-animated-btn.is-touch-hover .fb-uiv-arr-2 {
   left: 16px;
 }
 
-.fb-uiv-animated-btn:hover .fb-uiv-text {
+.fb-uiv-animated-btn:hover .fb-uiv-text,
+.fb-uiv-animated-btn:active .fb-uiv-text,
+.fb-uiv-animated-btn.is-touch-hover .fb-uiv-text {
   transform: translateX(12px);
 }
 
-.fb-uiv-animated-btn:hover svg {
+.fb-uiv-animated-btn:hover svg,
+.fb-uiv-animated-btn:active svg,
+.fb-uiv-animated-btn.is-touch-hover svg {
   fill: #0a0a0c;
 }
 
 .fb-uiv-animated-btn:active {
-  transform: scale(0.95);
-  box-shadow: 0 0 0 4px #f5c518;
+  transform: scale(0.96);
 }
 
-.fb-uiv-animated-btn:hover .fb-uiv-circle {
+.fb-uiv-animated-btn:hover .fb-uiv-circle,
+.fb-uiv-animated-btn:active .fb-uiv-circle,
+.fb-uiv-animated-btn.is-touch-hover .fb-uiv-circle {
   width: 340px;
   height: 340px;
   opacity: 1;
@@ -8823,20 +8924,23 @@ html, body {
   background-color: #ffffff;
 }
 
-.fb-uiv-animated-btn--gold:hover {
+.fb-uiv-animated-btn--gold:hover,
+.fb-uiv-animated-btn--gold:active,
+.fb-uiv-animated-btn--gold.is-touch-hover {
   background: #ffffff;
   box-shadow: 0 14px 36px rgba(255, 255, 255, 0.3), 0 0 0 12px transparent;
   color: #0a0a0c;
   border-radius: 12px;
 }
 
-.fb-uiv-animated-btn--gold:hover svg {
+.fb-uiv-animated-btn--gold:hover svg,
+.fb-uiv-animated-btn--gold:active svg,
+.fb-uiv-animated-btn--gold.is-touch-hover svg {
   fill: #0a0a0c;
 }
 
 .fb-uiv-animated-btn--gold:active {
-  transform: scale(0.95);
-  box-shadow: 0 0 0 4px #ffffff;
+  transform: scale(0.96);
 }
 
 /* Variante compacta para a Navbar ("Começar Agora") */
@@ -8854,7 +8958,9 @@ html, body {
   right: 12px;
 }
 
-.fb-uiv-animated-btn--nav:hover .fb-uiv-arr-2 {
+.fb-uiv-animated-btn--nav:hover .fb-uiv-arr-2,
+.fb-uiv-animated-btn--nav:active .fb-uiv-arr-2,
+.fb-uiv-animated-btn--nav.is-touch-hover .fb-uiv-arr-2 {
   left: 12px;
 }
 
@@ -8862,7 +8968,9 @@ html, body {
   transform: translateX(-10px);
 }
 
-.fb-uiv-animated-btn--nav:hover .fb-uiv-text {
+.fb-uiv-animated-btn--nav:hover .fb-uiv-text,
+.fb-uiv-animated-btn--nav:active .fb-uiv-text,
+.fb-uiv-animated-btn--nav.is-touch-hover .fb-uiv-text {
   transform: translateX(10px);
 }
 
@@ -8910,16 +9018,38 @@ html, body {
     left: -30%;
   }
 
-  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-arr-1 {
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:active,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold.is-touch-hover {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 12px 28px rgba(255, 255, 255, 0.32) !important;
+  }
+
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-arr-1,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:active .fb-uiv-arr-1,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold.is-touch-hover .fb-uiv-arr-1 {
     right: -35%;
   }
 
-  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-arr-2 {
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-arr-2,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:active .fb-uiv-arr-2,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold.is-touch-hover .fb-uiv-arr-2 {
     left: 12px;
   }
 
-  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-text {
-    transform: translateX(10px);
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-text,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:active .fb-uiv-text,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold.is-touch-hover .fb-uiv-text {
+    transform: translateX(14px);
+  }
+
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:hover .fb-uiv-circle,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold:active .fb-uiv-circle,
+  .hero-editorial-actions .fb-uiv-animated-btn--gold.is-touch-hover .fb-uiv-circle {
+    width: 300px;
+    height: 300px;
+    opacity: 1;
   }
 
   /* Botão Ver Planos no Mobile: padrão pílula vidro escuro Alvo02 lado a lado */
@@ -8968,20 +9098,25 @@ html, body {
   letter-spacing: 0.6px;
   text-transform: uppercase;
   text-decoration: none;
-  transition: all 0.6s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.fb-uiv-planos-btn:hover {
-  box-shadow: rgba(245, 197, 24, 0.4) 0px 5px,
-    rgba(245, 197, 24, 0.3) 0px 10px,
-    rgba(245, 197, 24, 0.2) 0px 15px,
-    rgba(245, 197, 24, 0.1) 0px 20px,
-    rgba(245, 197, 24, 0.05) 0px 25px;
+.fb-uiv-planos-btn:hover,
+.fb-uiv-planos-btn:active,
+.fb-uiv-planos-btn.is-touch-hover {
+  box-shadow: rgba(245, 197, 24, 0.42) 0px 5px,
+    rgba(245, 197, 24, 0.32) 0px 10px,
+    rgba(245, 197, 24, 0.22) 0px 15px,
+    rgba(245, 197, 24, 0.12) 0px 20px,
+    rgba(245, 197, 24, 0.06) 0px 25px;
   color: #fde047;
+  border-color: #f5c518;
+  background: rgba(245, 197, 24, 0.12);
 }
 
 .fb-uiv-planos-btn:active {
-  box-shadow: none;
+  transform: scale(0.97);
 }
 
 .fb-uiv-planos-btn:focus-visible {
@@ -9002,6 +9137,18 @@ html, body {
     border: 1px solid rgba(255, 255, 255, 0.28);
     color: #ffffff;
     white-space: nowrap;
+  }
+
+  .hero-editorial-actions .fb-uiv-planos-btn:hover,
+  .hero-editorial-actions .fb-uiv-planos-btn:active,
+  .hero-editorial-actions .fb-uiv-planos-btn.is-touch-hover {
+    border-color: #f5c518;
+    background: rgba(245, 197, 24, 0.16);
+    color: #fde047;
+    box-shadow: rgba(245, 197, 24, 0.42) 0px 4px,
+      rgba(245, 197, 24, 0.3) 0px 8px,
+      rgba(245, 197, 24, 0.2) 0px 12px,
+      rgba(245, 197, 24, 0.1) 0px 16px;
   }
 }
 
@@ -9334,14 +9481,17 @@ html, body, .page-wrapper {
   font-weight: 700;
   letter-spacing: 0.6px;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.fb-cta-wa-btn:hover {
-  background: rgba(37, 211, 102, 0.14);
-  border-color: rgba(37, 211, 102, 0.55);
+.fb-cta-wa-btn:hover,
+.fb-cta-wa-btn:active,
+.fb-cta-wa-btn.is-touch-hover {
+  background: rgba(37, 211, 102, 0.18);
+  border-color: rgba(37, 211, 102, 0.65);
   color: #ffffff !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.22);
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.28);
 }
 .fb-cta-right {
   display: flex;
@@ -9358,12 +9508,15 @@ html, body, .page-wrapper {
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, background 0.28s ease;
 }
-.fb-cta-perk-card:hover {
+.fb-cta-perk-card:hover,
+.fb-cta-perk-card:active,
+.fb-cta-perk-card.is-touch-hover {
   transform: translateX(6px);
-  border-color: rgba(245, 197, 24, 0.42);
-  background: rgba(245, 197, 24, 0.06);
+  border-color: rgba(245, 197, 24, 0.48);
+  background: rgba(245, 197, 24, 0.08);
 }
 .fb-cta-perk-icon {
   width: 46px;
@@ -9396,7 +9549,9 @@ html, body, .page-wrapper {
   .fb-cta-layout {
     grid-template-columns: 1fr;
   }
-  .fb-cta-perk-card:hover {
+  .fb-cta-perk-card:hover,
+  .fb-cta-perk-card:active,
+  .fb-cta-perk-card.is-touch-hover {
     transform: translateY(-2px);
   }
 }
@@ -9467,18 +9622,23 @@ html, body, .page-wrapper {
   font-size: 13px;
   font-weight: 600;
   text-decoration: none !important;
+  -webkit-tap-highlight-color: transparent;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.fb-footer-social-pill:hover {
+.fb-footer-social-pill:hover,
+.fb-footer-social-pill:active,
+.fb-footer-social-pill.is-touch-hover {
   border-color: #f5c518;
   color: #f5c518 !important;
-  background: rgba(245, 197, 24, 0.1);
+  background: rgba(245, 197, 24, 0.12);
   transform: translateY(-2px);
 }
-.fb-footer-social-pill.fb-social-wa:hover {
+.fb-footer-social-pill.fb-social-wa:hover,
+.fb-footer-social-pill.fb-social-wa:active,
+.fb-footer-social-pill.fb-social-wa.is-touch-hover {
   border-color: #25d366;
   color: #25d366 !important;
-  background: rgba(37, 211, 102, 0.1);
+  background: rgba(37, 211, 102, 0.12);
 }
 .fb-footer-title {
   font-family: 'Anton', sans-serif !important;
@@ -9505,7 +9665,9 @@ html, body, .page-wrapper {
   transition: color 0.2s ease, transform 0.2s ease;
   display: inline-block;
 }
-.fb-footer-link:hover {
+.fb-footer-link:hover,
+.fb-footer-link:active,
+.fb-footer-link.is-touch-hover {
   color: #f5c518 !important;
   transform: translateX(4px);
 }
@@ -9554,7 +9716,8 @@ html, body, .page-wrapper {
   opacity: 0.85;
   transition: opacity 0.2s ease;
 }
-.fb-footer-conv-img:hover { opacity: 1; }
+.fb-footer-conv-img:hover,
+.fb-footer-conv-img.is-touch-hover { opacity: 1; }
 .fb-footer-conv-img.tp { height: 16px; width: auto; }
 .fb-footer-conv-img.wh { height: 22px; width: auto; }
 
@@ -9579,7 +9742,9 @@ html, body, .page-wrapper {
   flex-shrink: 0;
   margin-top: 2px;
 }
-.fb-footer-contact-item:hover {
+.fb-footer-contact-item:hover,
+.fb-footer-contact-item:active,
+.fb-footer-contact-item.is-touch-hover {
   color: #f5c518 !important;
 }
 .fb-footer-cta-pill {
@@ -9599,11 +9764,14 @@ html, body, .page-wrapper {
   text-transform: uppercase;
   text-decoration: none !important;
   align-self: flex-start;
+  -webkit-tap-highlight-color: transparent;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
 }
-.fb-footer-cta-pill:hover {
+.fb-footer-cta-pill:hover,
+.fb-footer-cta-pill:active,
+.fb-footer-cta-pill.is-touch-hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(245, 197, 24, 0.35);
+  box-shadow: 0 10px 24px rgba(245, 197, 24, 0.4);
 }
 
 .fb-footer-wordmark-wrap {
@@ -9647,7 +9815,9 @@ html, body, .page-wrapper {
   text-decoration: none !important;
   transition: all 0.25s ease;
 }
-.fb-footer-top-btn:hover {
+.fb-footer-top-btn:hover,
+.fb-footer-top-btn:active,
+.fb-footer-top-btn.is-touch-hover {
   border-color: #f5c518;
   color: #f5c518 !important;
   transform: translateY(-2px);
@@ -9683,6 +9853,7 @@ html, body, .page-wrapper {
   justify-content: center !important;
   text-decoration: none !important;
   cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 .fb-wa-float-btn {
   position: relative;
@@ -9739,14 +9910,18 @@ html, body, .page-wrapper {
   pointer-events: none;
   transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.fb-wa-float:hover .fb-wa-float-btn {
+.fb-wa-float:hover .fb-wa-float-btn,
+.fb-wa-float.is-touch-hover .fb-wa-float-btn {
   transform: scale(1.08) translateY(-2px);
   box-shadow: 0 16px 38px rgba(37, 211, 102, 0.6), 0 6px 16px rgba(0, 0, 0, 0.5);
 }
-.fb-wa-float:hover .fb-wa-float-btn svg {
+.fb-wa-float:hover .fb-wa-float-btn svg,
+.fb-wa-float.is-touch-hover .fb-wa-float-btn svg {
   transform: scale(1.06);
 }
-.fb-wa-float:hover .fb-wa-float-tooltip {
+.fb-wa-float:hover .fb-wa-float-tooltip,
+.fb-wa-float:active .fb-wa-float-tooltip,
+.fb-wa-float.is-touch-hover .fb-wa-float-tooltip {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
@@ -9771,6 +9946,8 @@ html, body, .page-wrapper {
     height: 28px;
   }
   .fb-wa-float-tooltip {
-    display: none;
+    right: 64px;
+    padding: 7px 12px;
+    font-size: 12px;
   }
 }
