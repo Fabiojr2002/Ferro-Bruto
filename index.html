@@ -468,12 +468,12 @@
   <script
     type="text/javascript">!function (o, c) { var n = c.documentElement, t = " w-mod-"; n.className += t + "js" + t + "ix3", ("ontouchstart" in o || o.DocumentTouch && c instanceof DocumentTouch) && (n.className += t + "touch") }(window, document);</script>
   <link rel="icon" type="image/svg+xml" href="./images/brand/favicon-ferrobruto.svg" />
-  <link rel="shortcut icon" href="./images/brand/favicon-alvo02fit.ico?v=2" type="image/x-icon" />
-  <link rel="apple-touch-icon" href="./images/brand/favicon-alvo02fit.png?v=2" />
+  <link rel="shortcut icon" href="./images/brand/favicon-ferrobruto.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./images/brand/favicon-ferrobruto.svg" />
 
   <style>
     /* ==========================================================================
-   ALVO02FIT - Calibracao Visual 1:1 com Flexora Original (Reducao de Amplitude)
+   ACADEMIA FERRO BRUTO - Calibracao Visual Hero & Layout
    ========================================================================== */
 
     /* Reduz o padding superior e o espacamento vertical para caber perfeitamente no viewport */
@@ -1116,11 +1116,11 @@
     }
 
     .section.marque .marque-single-card._01 {
-      z-index: 51 !important;
+      z-index: 2 !important;
     }
 
     .section.marque .marque-single-card.primary-color {
-      z-index: 52 !important;
+      z-index: 1 !important;
     }
 
     .section-modalidades,
@@ -1355,83 +1355,85 @@
     }
 
     /* ========================================================
-       MODALIDADES (MOBILE APENAS: STICKY TITLE COM RESPIRO & CARDS EMPILHADOS)
+       MODALIDADES MOBILE: STICKY 100% NATIVO (ZERO TRANSFORM / ZERO TREMOR iOS & ANDROID)
+       + VÉU DE FADE INTERNO ESTILO SMART FIT
        ======================================================== */
     @media screen and (max-width: 767px) {
       .section-modalidades .service-title-wrap {
         position: -webkit-sticky !important;
         position: sticky !important;
-        top: 115px !important;
+        top: 82px !important;
         z-index: 30 !important;
         background: transparent !important;
         background-color: transparent !important;
         border: none !important;
         box-shadow: none !important;
         outline: none !important;
-        padding-top: 10px !important;
-        padding-bottom: 14px !important;
+        padding-top: 6px !important;
+        padding-bottom: 415px !important;
         margin-bottom: 0px !important;
+        pointer-events: none !important;
+        transform: none !important;
+        will-change: auto !important;
       }
 
       .section-modalidades .service-co-list {
         display: block !important;
         position: relative !important;
         overflow: visible !important;
+        margin-top: -401px !important;
       }
 
       .section-modalidades .service-co-list::after {
         content: "" !important;
         display: block !important;
-        height: 380px !important;
+        height: 24px !important;
         width: 100% !important;
         clear: both !important;
       }
 
+      /* IMPORTANTE: nunca aplicar transform/opacity/will-change no wrapper sticky (elimina travamento ao subir/descer no celular) */
       .section-modalidades .service-co-item {
         position: -webkit-sticky !important;
         position: sticky !important;
-        margin-bottom: 90px !important;
+        margin-bottom: 84px !important;
         max-width: 420px !important;
         margin-left: auto !important;
         margin-right: auto !important;
-        will-change: opacity, transform !important;
+        will-change: auto !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
       }
 
-      .section-modalidades .service-co-item:nth-child(1) {
-        top: 250px !important;
-        z-index: 10 !important;
-      }
+      .section-modalidades .service-co-item:nth-child(1) { top: 232px !important; z-index: 10 !important; }
+      .section-modalidades .service-co-item:nth-child(2) { top: 240px !important; z-index: 11 !important; }
+      .section-modalidades .service-co-item:nth-child(3) { top: 248px !important; z-index: 12 !important; }
+      .section-modalidades .service-co-item:nth-child(4) { top: 256px !important; z-index: 13 !important; }
+      .section-modalidades .service-co-item:nth-child(5) { top: 264px !important; z-index: 14 !important; }
+      .section-modalidades .service-co-item:nth-child(6) { top: 272px !important; z-index: 15 !important; margin-bottom: 0px !important; }
 
-      .section-modalidades .service-co-item:nth-child(2) {
-        top: 262px !important;
-        z-index: 11 !important;
-      }
-
-      .section-modalidades .service-co-item:nth-child(3) {
-        top: 274px !important;
-        z-index: 12 !important;
-      }
-
-      .section-modalidades .service-co-item:nth-child(4) {
-        top: 286px !important;
-        z-index: 13 !important;
-      }
-
-      .section-modalidades .service-co-item:nth-child(5) {
-        top: 298px !important;
-        z-index: 14 !important;
-      }
-
-      .section-modalidades .service-co-item:nth-child(6) {
-        top: 310px !important;
-        z-index: 15 !important;
-        margin-bottom: 0px !important;
-      }
-
-      .sf-modalidade-card {
-        height: 350px !important;
+      /* Sem transform/3D/filter dentro de position:sticky; fade intenso via véu interno (#09090b) */
+      .section-modalidades .sf-modalidade-card {
+        height: 345px !important;
         border-radius: 20px !important;
-        box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.85), 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+        box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.4) !important;
+        transition: none !important;
+        transform: none !important;
+        will-change: auto !important;
+      }
+
+      .section-modalidades .sf-card-fade-veil {
+        position: absolute !important;
+        inset: 0 !important;
+        background-color: #09090b !important;
+        opacity: 0;
+        pointer-events: none !important;
+        z-index: 6 !important;
+      }
+
+      .section-modalidades .sf-card-bg-img {
+        transition: none !important;
       }
 
       .sf-card-content {
@@ -1479,24 +1481,24 @@
       }
     }
 
-    @supports (animation-timeline: scroll()) {
-      @keyframes heroScrollDim {
-        0% {
-          opacity: 1;
-          transform: scale(1);
-          filter: brightness(1);
+    @media screen and (min-width: 768px) {
+      @supports (animation-timeline: scroll()) {
+        @keyframes heroScrollDim {
+          0% {
+            opacity: 1;
+            transform: scale(1);
+          }
+          100% {
+            opacity: 0.45;
+            transform: scale(0.96);
+          }
         }
-        100% {
-          opacity: 0.45;
-          transform: scale(0.96);
-          filter: brightness(0.65);
-        }
-      }
 
-      .home-hero-bg-block {
-        animation: heroScrollDim linear both;
-        animation-timeline: scroll();
-        animation-range: 0px 100vh;
+        .home-hero-bg-block {
+          animation: heroScrollDim linear both;
+          animation-timeline: scroll();
+          animation-range: 0px 100vh;
+        }
       }
     }
 
@@ -2748,10 +2750,90 @@
       }
     }
 
+    @media screen and (max-width: 767px) {
+      .navbar {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+      }
+
+      .navbar.navbar-scrolled {
+        background-color: rgba(10, 10, 12, 0.96) !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+      }
+
+      .navbar-wrapper {
+        gap: 8px !important;
+        flex-wrap: nowrap !important;
+      }
+
+      .navbar-logo-link {
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+      }
+
+      .navbar-logo-link .image {
+        max-width: clamp(112px, 31vw, 148px) !important;
+        max-height: 40px !important;
+      }
+
+      .nav-button-wrapper {
+        gap: 6px !important;
+        flex-shrink: 0 !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav {
+        padding: 7px 26px 7px 12px !important;
+        font-size: 10.5px !important;
+        letter-spacing: 0.35px !important;
+        border-width: 2px !important;
+        white-space: nowrap !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+        background-color: rgba(18, 18, 22, 0.92) !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav .fb-uiv-text {
+        transform: none !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav svg {
+        width: 15px !important;
+        height: 15px !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav .fb-uiv-arr-1 {
+        right: 8px !important;
+      }
+    }
+
     @media screen and (max-width: 479px) {
       .navbar-wrapper {
-        padding-left: 12px !important;
-        padding-right: 12px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+        gap: 6px !important;
+      }
+
+      .navbar-logo-link .image {
+        max-width: 118px !important;
+        max-height: 36px !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav {
+        padding: 6px 22px 6px 10px !important;
+        font-size: 9.5px !important;
+        letter-spacing: 0.25px !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav svg {
+        width: 13px !important;
+        height: 13px !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav .fb-uiv-arr-1 {
+        right: 6px !important;
       }
 
       .nav-button-wrap .nav-button {
@@ -2769,13 +2851,13 @@
       }
 
       .custom-hamburger-ball {
-        width: 42px !important;
-        height: 42px !important;
+        width: 38px !important;
+        height: 38px !important;
       }
     }
   </style>
   <!-- Estilo Hero Editorial High-Impact Academia Ferro Bruto -->
-  <style id="alvo-hero-editorial-style">
+  <style id="fb-hero-editorial-style">
     /* Vignette / Scrim cinematográfico para destacar o texto sem apagar o atleta */
     .hero-editorial-scrim {
       position: absolute !important;
@@ -3254,7 +3336,7 @@
        ============================================================ */
     @media screen and (max-width: 767px) {
       .home-hero-bg-block {
-        min-height: 100dvh !important;
+        min-height: 100svh !important;
       }
 
       .section.home-hero {
@@ -3317,34 +3399,95 @@
     }
 
     /* ============================================================
-       FAIXAS DE MODALIDADES (MARQUEE) RENTES AO FINAL DA HERO
-       Cobre a transição/borda e sangra 100% nas bordas laterais
+       FAIXAS DE MODALIDADES (MARQUEE) — MODELO CASTELINHO (FERRO BRUTO)
+       Faixa 1 Branca (._01): inclinação direita->esquerda (-1.1deg / -2.4deg) + deslize direita->esquerda (marqueeLeft)
+       Faixa 2 Amarelo Ouro (.primary-color): inclinação esquerda->direita (+0.3deg / +1.2deg) + deslize esquerda->direita (marqueeRight)
        ============================================================ */
+    @keyframes marqueeLeft {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    @keyframes marqueeRight {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
     .section.marque {
       position: relative !important;
       z-index: 50 !important;
-      padding-top: 0 !important;
-      padding-bottom: 0 !important;
-      margin-top: clamp(-86px, -9vh, -64px) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 28px 0 !important;
+      margin-top: -156px !important;
+      margin-bottom: 0 !important;
       background-color: transparent !important;
-      overflow-x: clip !important;
-      overflow-y: visible !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+      box-sizing: border-box !important;
     }
 
     .section.marque .marque-block {
-      margin-top: 0 !important;
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      overflow: visible !important;
+      margin: 0 !important;
+      padding: 0 !important;
       visibility: visible !important;
       opacity: 1 !important;
       transform: none !important;
     }
 
-    @keyframes alvo-marquee-scroll {
-      0% {
-        transform: translate3d(0%, 0, 0);
-      }
-      100% {
-        transform: translate3d(-20%, 0, 0);
-      }
+    .section.marque .marque-single-card,
+    .section.marque .marque-single-card._01,
+    .section.marque .marque-single-card.primary-color {
+      width: 108% !important;
+      max-width: none !important;
+      margin-left: -4% !important;
+      left: 0 !important;
+      right: auto !important;
+      height: 72px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      position: relative !important;
+      box-sizing: border-box !important;
+      overflow: hidden !important;
+      will-change: transform !important;
+      pointer-events: auto !important;
+    }
+
+    /* Faixa 1: Branca — inclinada direita->esquerda e deslizando direita->esquerda */
+    .section.marque .marque-single-card._01 {
+      background-color: #ffffff !important;
+      transform: rotate(-1.1deg) !important;
+      transform-origin: center center !important;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+      z-index: 2 !important;
+    }
+
+    /* Faixa 2: Amarelo Ouro Ferro Bruto — inclinada esquerda->direita e deslizando esquerda->direita */
+    .section.marque .marque-single-card.primary-color {
+      background-color: #f5c518 !important;
+      background: linear-gradient(90deg, #f5c518 0%, #eab308 100%) !important;
+      transform: rotate(0.3deg) !important;
+      transform-origin: center center !important;
+      margin-top: -16px !important;
+      box-shadow: 0 8px 24px rgba(245, 197, 24, 0.36) !important;
+      z-index: 1 !important;
     }
 
     .section.marque .maque-content-block {
@@ -3356,12 +3499,15 @@
       grid-column-gap: 0 !important;
       gap: 0 !important;
       width: max-content !important;
-      will-change: transform;
-      animation: alvo-marquee-scroll 44s linear infinite !important;
+      will-change: transform !important;
+    }
+
+    .section.marque .marque-single-card._01 .maque-content-block {
+      animation: marqueeLeft 30s linear infinite !important;
     }
 
     .section.marque .marque-single-card.primary-color .maque-content-block {
-      animation-duration: 50s !important;
+      animation: marqueeRight 32s linear infinite !important;
     }
 
     .section.marque .marque-content-wrapper {
@@ -3370,139 +3516,116 @@
       flex-flow: row nowrap !important;
       align-items: center !important;
       justify-content: flex-start !important;
-      padding-right: 30px !important;
+      gap: 28px !important;
+      grid-column-gap: 28px !important;
+      padding-right: 28px !important;
       box-sizing: border-box !important;
       overflow: visible !important;
+      flex-shrink: 0 !important;
     }
 
-    .section.marque .marque-single-card._01,
-    .section.marque .marque-single-card.primary-color {
-      width: 124vw !important;
-      max-width: none !important;
-      margin-left: -12vw !important;
-      left: 0 !important;
-      right: auto !important;
+    .section.marque .marque-content-wrap {
+      flex: none !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 28px !important;
+      grid-column-gap: 28px !important;
     }
 
-    /* Desktop (>= 992px): proporção igual ao Mobile — espessura encorpada, cruzamento suave sem cortar texto e ambas visíveis sem rolar */
-    @media screen and (min-width: 992px) {
-      .section.marque {
-        margin-top: -140px !important;
-        z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
-      }
+    .section.marque .marque-text {
+      font-family: 'Anton', sans-serif !important;
+      font-size: 24px !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase !important;
+      line-height: 1 !important;
+      white-space: nowrap !important;
+      color: #0a0a0c !important;
+      margin: 0 !important;
+    }
 
-      .section.marque .marque-single-card._01 {
-        height: clamp(72px, 8vh, 80px) !important;
-        transform: rotate(1.15deg) !important;
-      }
-
-      .section.marque .marque-single-card.primary-color {
-        height: clamp(78px, 8.6vh, 86px) !important;
-        margin-top: 2px !important;
-        transform: rotate(-1.15deg) !important;
-      }
-
-      .section.marque .marque-text {
-        font-size: clamp(32px, 2.5vw, 38px) !important;
-        line-height: 1 !important;
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-      }
-
-      .section.marque .marque-logo-image {
-        width: clamp(26px, 2.05vw, 31px) !important;
-        height: auto !important;
-      }
-
-      .section.marque .marque-content-wrap {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
-      }
-
-      .section.marque .marque-content-wrapper {
-        grid-column-gap: 28px !important;
-        grid-row-gap: 28px !important;
-        padding-right: 28px !important;
-      }
-
-      .section.marque .maque-content-block {
-        animation-duration: 38s !important;
-      }
-
-      .section.marque .marque-single-card.primary-color .maque-content-block {
-        animation-duration: 42s !important;
-      }
+    .section.marque .marque-logo-image {
+      width: 24px !important;
+      height: 24px !important;
+      flex-shrink: 0 !important;
+      display: block !important;
     }
 
     @media screen and (max-width: 991px) {
       .section.marque {
-        margin-top: -120px !important;
-        z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
-        padding-bottom: 0 !important;
+        margin-top: -108px !important;
       }
     }
 
-    @media screen and (max-width: 767px) {
+    /* Mobile (<= 768px): métricas exatas do modelo Castelinho */
+    @media screen and (max-width: 768px) {
       .home-hero-bg-block {
-        min-height: 100dvh !important;
-        height: 100dvh !important;
+        min-height: 100svh !important;
+        height: 100svh !important;
       }
 
       .section.home-hero {
         padding-bottom: 0 !important;
       }
 
-      /* No Mobile: faixas rentes à borda inferior da tela (sem vazar a seção de baixo antes do scroll) */
       .section.marque {
-        margin-top: -84px !important;
+        overflow: hidden !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 24px 0 !important;
+        margin-top: -136px !important;
+        margin-bottom: 0 !important;
         z-index: 50 !important;
-        padding-bottom: 0 !important;
-        padding-top: 0 !important;
+      }
+
+      .section.marque .marque-single-card,
+      .section.marque .marque-single-card._01,
+      .section.marque .marque-single-card.primary-color {
+        height: 62px !important;
+        width: 112% !important;
+        margin-left: -6% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        overflow: hidden !important;
       }
 
       .section.marque .marque-single-card._01 {
-        height: 48px !important;
-        transform: rotate(2deg) !important;
+        transform: rotate(-2.4deg) !important;
+        transform-origin: center center !important;
+        z-index: 2 !important;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
       }
 
       .section.marque .marque-single-card.primary-color {
-        height: 54px !important;
-        margin-top: -4px !important;
-        transform: rotate(-2deg) !important;
+        transform: rotate(1.2deg) !important;
+        transform-origin: center center !important;
+        margin-top: -12px !important;
+        z-index: 1 !important;
       }
 
       .section.marque .marque-text {
-        font-size: 22px !important;
+        font-family: 'Anton', sans-serif !important;
+        font-size: 21px !important;
+        letter-spacing: 0.04em !important;
+        text-transform: uppercase !important;
         line-height: 1 !important;
+        white-space: nowrap !important;
         margin: 0 !important;
       }
 
       .section.marque .marque-logo-image {
-        width: 19px !important;
-        height: 19px !important;
+        width: 20px !important;
+        height: 20px !important;
       }
 
       .section.marque .marque-content-wrap,
       .section.marque .marque-content-wrapper {
-        grid-column-gap: 18px !important;
-        gap: 18px !important;
+        grid-column-gap: 24px !important;
+        gap: 24px !important;
       }
 
       .section.marque .marque-content-wrapper {
-        padding-right: 18px !important;
-      }
-
-      .section.marque .maque-content-block {
-        animation-duration: 32s !important;
-      }
-
-      .section.marque .marque-single-card.primary-color .maque-content-block {
-        animation-duration: 36s !important;
+        padding-right: 24px !important;
       }
     }
   </style>
@@ -3589,7 +3712,7 @@
           <div class="nav-button-wrapper">
             <div class="nav-button-wrap">
               <!-- From Uiverse.io by gharsh11032000 - https://uiverse.io/gharsh11032000/loud-chicken-53 | MIT License, Copyright (c) gharsh11032000 (Harsh Gupta) -->
-              <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20gostaria%20de%20treinar%20na%20Academia%20Ferro%20Bruto!"
+              <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20come%C3%A7ar%20a%20treinar%20e%20saber%20mais%20sobre%20planos%20e%20matr%C3%ADcula."
                 data-open-modal="comecar" class="fb-uiv-animated-btn fb-uiv-animated-btn--nav">
                 <svg viewBox="0 0 24 24" class="fb-uiv-arr-2" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
@@ -3818,7 +3941,7 @@
         </div>
       </div>
     </section>
-    <script id="alvo-marquee-init">
+    <script id="fb-marquee-init">
       (function () {
         var blocks = document.querySelectorAll('.section.marque .maque-content-block');
         blocks.forEach(function (block) {
@@ -3829,13 +3952,11 @@
             img.loading = 'eager';
             img.decoding = 'async';
           });
-          for (var i = 0; i < 2; i++) {
-            var before = track.cloneNode(true);
-            before.setAttribute('aria-hidden', 'true');
-            block.insertBefore(before, track);
-            var after = track.cloneNode(true);
-            after.setAttribute('aria-hidden', 'true');
-            block.appendChild(after);
+          // 4 conjuntos idênticos (2 + 2) garantem 50% exato no loop translateX(0) <-> translateX(-50%) sem lacunas em telas ultrawide
+          for (var i = 0; i < 3; i++) {
+            var clone = track.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            block.appendChild(clone);
           }
           block.dataset.marqueeCloned = '1';
         });
@@ -4018,7 +4139,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20quero%20saber%20os%20valores%20do%20Plano%20Mensal%20da%20Academia%20Ferro%20Bruto!"
+                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20tenho%20interesse%20no%20Plano%20Mensal%20(R%24%2099).%20Podem%20me%20passar%20mais%20informa%C3%A7%C3%B5es%20para%20matr%C3%ADcula%3F"
                     target="_blank" rel="noopener noreferrer" class="pricing-button bg-color w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap"><div class="button-flex"><div class="primary-button-text white">ESCOLHER PLANO</div><div class="primary-button-text-bottom">ESCOLHER PLANO</div></div></div>
@@ -4052,7 +4173,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20quero%20garantir%20o%20Plano%20Ferro%20Bruto%20Anual!"
+                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20quero%20garantir%20o%20Plano%20Ferro%20Bruto%20Anual%20(R%24%2079).%20Como%20fa%C3%A7o%20minha%20matr%C3%ADcula%3F"
                     target="_blank" rel="noopener noreferrer" class="pricing-button white w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap"><div class="button-flex"><div class="primary-button-text">MATRICULE-SE</div><div class="primary-button-text-bottom">MATRICULE-SE</div></div></div>
@@ -4083,7 +4204,7 @@
                   </div>
                 </div>
                 <div class="pricing-button-wrapper">
-                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20tenho%20interesse%20no%20Plano%20Semestral%20da%20Academia%20Ferro%20Bruto!"
+                  <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20tenho%20interesse%20no%20Plano%20Semestral%20(R%24%2089).%20Podem%20me%20passar%20as%20condi%C3%A7%C3%B5es%20para%20matr%C3%ADcula%3F"
                     target="_blank" rel="noopener noreferrer" class="pricing-button bg-color w-inline-block">
                     <div class="button-box">
                       <div class="button-text-wrap"><div class="button-flex"><div class="primary-button-text white">ESCOLHER PLANO</div><div class="primary-button-text-bottom">ESCOLHER PLANO</div></div></div>
@@ -4195,7 +4316,7 @@
                     <p class="paragraph-small">A Academia Ferro Bruto nasceu no Jardim Adutora para quem quer treinar com foco, orienta&ccedil;&atilde;o atenciosa dos professores e zero enrola&ccedil;&atilde;o. Aqui voc&ecirc; encontra espa&ccedil;o organizado, bom clima e o ferro certo para superar seus limites.</p>
                   </div>
                   <div class="primary-button-wrap">
-                    <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20gostaria%20de%20conhecer%20a%20Academia%20Ferro%20Bruto!"
+                    <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20conhecer%20melhor%20a%20academia%2C%20os%20planos%20e%20os%20hor%C3%A1rios."
                       target="_blank" rel="noopener noreferrer" class="pricing-button w-inline-block">
                       <div class="button-box">
                         <div class="button-text-wrap"><div class="button-flex"><div class="primary-button-text">FALAR NO WHATSAPP</div><div class="primary-button-text-bottom">FALAR NO WHATSAPP</div></div></div>
@@ -4396,7 +4517,7 @@
     </section>
 
     <!-- ========================================================
-     10. AVALIACOES DOS ALUNOS (REAIS DO GOOGLE MAPS - DECK SCROLL ALVO02)
+     10. AVALIACOES DOS ALUNOS (REAIS DO GOOGLE MAPS - DECK SCROLL)
      ======================================================== -->
     <section class="section fb-reviews-section">
       <div class="w-layout-blockcontainer container w-container">
@@ -4581,7 +4702,7 @@
                     <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
                   </svg>
                 </a>
-                <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Quero%20agendar%20minha%20aula%20experimental%20na%20Academia%20Ferro%20Bruto!" target="_blank" rel="noopener noreferrer" class="fb-cta-wa-btn">
+                <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20agendar%20minha%20aula%20experimental%20ou%20tirar%20d%C3%BAvidas%20sobre%20os%20planos." target="_blank" rel="noopener noreferrer" class="fb-cta-wa-btn">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                   <span>CHAMAR NO WHATSAPP</span>
                 </a>
@@ -4644,7 +4765,7 @@
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 <span>@academiaferrobruto</span>
               </a>
-              <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto!" target="_blank" rel="noopener noreferrer" class="fb-footer-social-pill fb-social-wa" aria-label="WhatsApp Academia Ferro Bruto">
+              <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="fb-footer-social-pill fb-social-wa" aria-label="WhatsApp Academia Ferro Bruto">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
                 <span>WhatsApp</span>
               </a>
@@ -4686,7 +4807,7 @@
           <div class="fb-footer-col">
             <h6 class="fb-footer-title">Atendimento</h6>
             <div class="fb-footer-contacts">
-              <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20a%20Academia%20Ferro%20Bruto" target="_blank" rel="noopener noreferrer" class="fb-footer-contact-item">
+              <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20planos%20e%20atendimento." target="_blank" rel="noopener noreferrer" class="fb-footer-contact-item">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                 <span>(11) 95815-6025</span>
               </a>
@@ -4761,7 +4882,7 @@
             <div class="alvo-option-info"><div class="alvo-option-tag tag-agendamento">AULA EXPERIMENTAL GR&Aacute;TIS</div><h3 class="alvo-option-title">Agendar Aula Experimental</h3><p class="alvo-option-desc">Escolha sua modalidade (Muscula&ccedil;&atilde;o, Funcional, Dan&ccedil;a ou For&ccedil;a) e hor&aacute;rio online.</p></div>
             <div class="alvo-option-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
           </a>
-          <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Academia%20Ferro%20Bruto!" target="_blank" rel="noopener noreferrer" class="alvo-modal-option-card option-whatsapp">
+          <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20me%20matricular%20ou%20tirar%20d%C3%BAvidas%20com%20a%20recep%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="alvo-modal-option-card option-whatsapp">
             <div class="alvo-option-icon-box whatsapp-box"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/></svg></div>
             <div class="alvo-option-info"><div class="alvo-option-tag tag-whatsapp">ATENDIMENTO R&Aacute;PIDO</div><h3 class="alvo-option-title">Falar no WhatsApp</h3><p class="alvo-option-desc">Tire d&uacute;vidas sobre planos, matr&iacute;culas e hor&aacute;rios direto com a recep&ccedil;&atilde;o.</p></div>
             <div class="alvo-option-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></div>
@@ -4903,7 +5024,7 @@
           </ul>
         </nav>
         <div class="radial-menu-action">
-          <a href="https://wa.me/5511958156025?text=Ol%C3%A1,%20gostaria%20de%20me%20matricular%20na%20Academia%20Ferro%20Bruto!" target="_blank" rel="noopener noreferrer" class="radial-menu-cta-button">
+          <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20me%20matricular%20e%20conhecer%20os%20planos." target="_blank" rel="noopener noreferrer" class="radial-menu-cta-button">
             <div class="radial-cta-content"><span class="radial-cta-title">COME&Ccedil;AR AGORA</span><span class="radial-cta-sub">Fale direto no WhatsApp da Ferro Bruto</span></div>
             <div class="radial-cta-arrow-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
           </a>
@@ -4917,13 +5038,13 @@
         </div>
         <div class="radial-footer-socials">
           <a href="https://www.instagram.com/academiaferrobruto/" target="_blank" rel="noopener noreferrer" class="radial-social-btn"><span>@academiaferrobruto</span></a>
-          <a href="https://wa.me/5511958156025" target="_blank" rel="noopener noreferrer" class="radial-social-btn"><span>WhatsApp</span></a>
+          <a href="https://wa.me/5511958156025?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Academia%20Ferro%20Bruto%20e%20gostaria%20de%20falar%20com%20a%20recep%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="radial-social-btn"><span>WhatsApp</span></a>
         </div>
       </div>
     </div>
   </div>
 
-  <script id="alvo-radial-nav-script">
+  <script id="fb-radial-nav-script">
     (function () {
       var navbar = document.querySelector('.navbar');
       var trigger = document.getElementById('radial-menu-trigger');
@@ -4961,7 +5082,7 @@
     })();
   </script>
 
-  <script id="alvo-fast-anchor-scroll">
+  <script id="fb-fast-anchor-scroll">
     (function () {
       var activeRaf = null;
       var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -4981,7 +5102,7 @@
         activeRaf = requestAnimationFrame(step);
       }
       ['wheel', 'touchstart', 'pointerdown'].forEach(function (evt) { window.addEventListener(evt, cancelActiveScroll, { passive: true }); });
-      document.body.addEventListener('click', function (e) {
+      document.addEventListener('click', function (e) {
         if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         var link = e.target && e.target.closest ? e.target.closest('a[href*="#"]') : null;
         if (!link || link.classList.contains('w-tab-link')) return;
@@ -4990,14 +5111,19 @@
         var hash = link.hash;
         if (!hash || hash.length < 2) return;
         if (link.host !== window.location.host || link.pathname.replace(/\/index\.html$/, '/') !== window.location.pathname.replace(/\/index\.html$/, '/')) return;
+        var isTopHash = hash === '#hero' || hash === '#top' || hash === '#inicio';
         var target = null;
-        try { target = document.getElementById(decodeURIComponent(hash.slice(1))) || document.querySelector(hash); } catch (err) { return; }
-        if (!target) return;
-        e.preventDefault(); e.stopPropagation();
+        if (!isTopHash) {
+          try { target = document.getElementById(decodeURIComponent(hash.slice(1))) || document.querySelector(hash); } catch (err) { return; }
+          if (!target) return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
         var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
         var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
         var targetY = 0;
-        if (hash !== '#hero') {
+        if (!isTopHash && target) {
           var navEl = document.querySelector('.navbar');
           var navH = navEl ? navEl.getBoundingClientRect().height : 78;
           var cssMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
@@ -5006,45 +5132,153 @@
         targetY = Math.max(0, Math.min(maxScroll, targetY));
         if (window.history && window.history.pushState && window.location.hash !== hash) window.history.pushState({ hash: hash }, '', hash);
         var dist = Math.abs(targetY - scrollY);
-        var duration = (prefersReduced && prefersReduced.matches) ? 0 : Math.min(820, Math.max(540, 480 + dist * 0.085));
+        var duration = (prefersReduced && prefersReduced.matches) ? 0 : Math.min(820, Math.max(460, 420 + dist * 0.08));
         animateTo(targetY, duration);
-      }, false);
+      }, true);
     })();
   </script>
 
-  <script id="alvo-modalidades-unpin-sync">
+  <!-- Fade intenso Smart Fit nos cards de Modalidades no Mobile (Zero getBoundingClientRect no scroll / 100% iOS & Android Safe) -->
+  <script id="fb-modalidades-unpin-sync">
     (function () {
       var ticking = false;
-      function updateModalidadesSync() {
-        ticking = false;
-        if (window.innerWidth > 767) {
-          var titleDesktop = document.querySelector('.section-modalidades .service-title-wrap');
-          if (titleDesktop && titleDesktop.style.transform) titleDesktop.style.transform = '';
-          document.querySelectorAll('.section-modalidades .service-co-item').forEach(function (el) { if (el.style.opacity) el.style.opacity = ''; });
+      var sectionEl = document.querySelector('.section-modalidades');
+      var stickyItems = Array.prototype.slice.call(document.querySelectorAll('.section-modalidades .service-co-item'));
+      var innerCards = stickyItems.map(function (item) {
+        return item.querySelector('.sf-modalidade-card');
+      });
+
+      // Cria um véu de fade interno (#09090b) em cada card (exceto o último) para efeito Smart Fit suave sem transform/filter dentro de sticky
+      var fadeVeils = innerCards.map(function (card, idx) {
+        if (!card || idx === innerCards.length - 1) return null;
+        var existing = card.querySelector('.sf-card-fade-veil');
+        if (existing) return existing;
+        var veil = document.createElement('div');
+        veil.className = 'sf-card-fade-veil';
+        veil.setAttribute('aria-hidden', 'true');
+        card.appendChild(veil);
+        return veil;
+      });
+
+      var lastVeilOpacities = fadeVeils.map(function () { return -1; });
+      var metrics = null;
+
+      // Calcula posições naturais estáticas APENAS no carregamento / resize (ZERO leitura de layout durante o scroll!)
+      function measureStaticMetrics() {
+        if (!sectionEl || stickyItems.length === 0 || window.innerWidth > 767) {
+          metrics = null;
           return;
         }
-        var title = document.querySelector('.section-modalidades .service-title-wrap');
-        var c1 = document.querySelector('.section-modalidades .service-co-item:nth-child(1)');
-        if (!title || !c1) return;
-        var c1Top = c1.getBoundingClientRect().top;
-        title.style.transform = c1Top < 250 ? 'translate3d(0, ' + Math.round(c1Top - 250) + 'px, 0)' : '';
-        var cards = document.querySelectorAll('.section-modalidades .service-co-item');
-        for (var i = 0; i < cards.length; i++) {
-          if (i === cards.length - 1) { cards[i].style.opacity = '1'; continue; }
-          var cur = cards[i].getBoundingClientRect(), next = cards[i + 1].getBoundingClientRect();
-          var overlap = Math.max(0, Math.min(1, (cur.bottom - next.top) / (cur.height || 350)));
-          cards[i].style.opacity = (1 - (overlap * 0.82)).toFixed(3);
+        var listEl = sectionEl.querySelector('.service-co-list');
+        if (!listEl) return;
+
+        var listDocTop = 0;
+        var node = listEl;
+        while (node) {
+          listDocTop += node.offsetTop || 0;
+          node = node.offsetParent;
+        }
+
+        var cardHeight = (innerCards[0] && innerCards[0].offsetHeight) || 345;
+        var itemMarginBottom = 84;
+        var step = cardHeight + itemMarginBottom;
+        var stickyTops = [];
+        var naturalTops = [];
+
+        for (var i = 0; i < stickyItems.length; i++) {
+          var st = parseFloat(window.getComputedStyle(stickyItems[i]).top);
+          stickyTops.push(isNaN(st) ? (232 + i * 8) : st);
+          naturalTops.push(listDocTop + i * step);
+        }
+
+        metrics = {
+          secStart: listDocTop - 400,
+          secEnd: listDocTop + listEl.offsetHeight + 400,
+          cardHeight: cardHeight,
+          stickyTops: stickyTops,
+          naturalTops: naturalTops
+        };
+      }
+
+      function resetDesktop() {
+        for (var i = 0; i < fadeVeils.length; i++) {
+          if (fadeVeils[i] && lastVeilOpacities[i] !== 0) {
+            fadeVeils[i].style.opacity = '0';
+            lastVeilOpacities[i] = 0;
+          }
+          if (innerCards[i]) {
+            if (innerCards[i].style.opacity) innerCards[i].style.opacity = '';
+            if (innerCards[i].style.transform) innerCards[i].style.transform = '';
+          }
         }
       }
-      function onScrollOrResize() { if (!ticking) { ticking = true; requestAnimationFrame(updateModalidadesSync); } }
-      window.addEventListener('scroll', onScrollOrResize, { passive: true });
-      window.addEventListener('resize', onScrollOrResize, { passive: true });
-      window.addEventListener('load', onScrollOrResize, { passive: true });
+
+      function updateModalidadesSync() {
+        ticking = false;
+        if (!sectionEl || stickyItems.length === 0) return;
+
+        if (window.innerWidth > 767) {
+          resetDesktop();
+          return;
+        }
+
+        if (!metrics) {
+          measureStaticMetrics();
+          if (!metrics) return;
+        }
+
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        if (scrollY + window.innerHeight < metrics.secStart || scrollY > metrics.secEnd) {
+          return;
+        }
+
+        var numCards = stickyItems.length;
+        var h = metrics.cardHeight;
+
+        for (var i = 0; i < numCards - 1; i++) {
+          var veil = fadeVeils[i];
+          if (!veil) continue;
+
+          // Posições exatas calculadas por aritmética pura de scrollY (zero getBoundingClientRect!)
+          var curScreenTop = Math.max(metrics.stickyTops[i], metrics.naturalTops[i] - scrollY);
+          var nextScreenTop = Math.max(metrics.stickyTops[i + 1], metrics.naturalTops[i + 1] - scrollY);
+          var curScreenBottom = curScreenTop + h;
+
+          var overlap = Math.max(0, Math.min(1, (curScreenBottom - nextScreenTop) / h));
+          var targetVeil = overlap <= 0.01 ? 0 : Math.min(0.95, Math.pow(overlap, 0.72) * 1.18);
+          targetVeil = Math.round(targetVeil * 100) / 100;
+
+          if (lastVeilOpacities[i] !== targetVeil) {
+            veil.style.opacity = String(targetVeil);
+            lastVeilOpacities[i] = targetVeil;
+          }
+        }
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateModalidadesSync);
+        }
+      }
+
+      function onResize() {
+        measureStaticMetrics();
+        onScroll();
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(onResize, 150);
+      }, { passive: true });
+      window.addEventListener('load', onResize, { passive: true });
+      measureStaticMetrics();
       updateModalidadesSync();
     })();
   </script>
 
-  <script id="alvo-choice-modal-script">
+  <script id="fb-choice-modal-script">
     (function () {
       var modal = document.getElementById('alvo-choice-modal');
       var backdrop = document.getElementById('alvo-modal-backdrop');
@@ -5200,7 +5434,7 @@
         var vh = window.innerHeight || 900;
         // progress 0 when deck enters bottom of viewport, 1 when deck leaves top
         var progress = clamp((vh - rect.top) / (vh + rect.height), 0, 1);
-        // Alvo02 deck curve:
+        // Curva de empilhamento do deck de avaliações:
         // 0.00 -> 0.36: fan out from hidden behind center card (t: 1 -> 0)
         // 0.36 -> 0.66: fully open & upright for reading (t: 0)
         // 0.66 -> 0.96: fold smoothly back behind one another as user scrolls down (t: 0 -> 1)
@@ -5216,7 +5450,7 @@
       function applyTransform(t) {
         if (window.innerWidth <= 991) return;
         var shiftX = t * 102; // % behind center card
-        var rot = t * 11;     // deg tilt like Alvo02
+        var rot = t * 11;     // deg tilt
         var centerRot = t * 1.2;
         var scaleSide = 1 - t * 0.06;
         leftCard.style.transform = 'translate3d(' + shiftX.toFixed(2) + '%, ' + (t * 8).toFixed(1) + 'px, 0) rotate(' + (-rot).toFixed(2) + 'deg) scale(' + scaleSide.toFixed(3) + ')';

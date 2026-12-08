@@ -1,0 +1,11 @@
+[
+  {
+    "id": "user_adm_master",
+    "name": "Administrador Principal",
+    "username": "adm",
+    "password": "adm12",
+    "role": "Administrador",
+    "isMaster": true,
+    "createdAt": "2026-12-07T11:20:00.000Z"
+  }
+]
