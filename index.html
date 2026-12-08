@@ -28,6 +28,7 @@
   <meta property="og:type" content="website" />
   <meta content="summary_large_image" name="twitter:card" />
   <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />
   <link rel="icon" type="image/svg+xml" href="./images/brand/favicon-ferrobruto.svg" />
   <link href="./css/style.css?v=11" rel="stylesheet" type="text/css" />
 
@@ -1019,15 +1020,154 @@
       transform: scale(1.05);
     }
 
-    /* FAQ cards feedback visual ao passar mouse ou deslizar o dedo */
+    /* ==========================================================================
+       DÚVIDAS FREQUENTES (FAQ): ESTÁTICO NO TOQUE, ABERTURA SUAVE VISÍVEL,
+       SEM MARCA PARTIDA E ÍCONE + <-> - 100% SINCRONIZADO
+       ========================================================================== */
     .faq-single-card {
       -webkit-tap-highlight-color: transparent;
-      transition: border-color 0.25s ease, background-color 0.25s ease;
+      cursor: pointer !important;
+      overflow: hidden !important;
+      transform: none !important;
+      transition: border-color 0.3s ease, background-image 0.3s ease, box-shadow 0.3s ease !important;
     }
 
     .faq-single-card:hover,
     .faq-single-card.is-touch-hover {
       border-color: rgba(245, 197, 24, 0.42) !important;
+      transform: none !important;
+    }
+
+    .faq-single-card.is-faq-open {
+      background-image: linear-gradient(145deg, rgba(245, 197, 24, 0.58), rgba(245, 197, 24, 0.16)) !important;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 197, 24, 0.12) !important;
+    }
+
+    .faq-single-card .faq-content-block {
+      background-color: #131317 !important;
+      transition: background-color 0.35s ease !important;
+      overflow: hidden !important;
+    }
+
+    .faq-single-card.is-faq-open .faq-content-block {
+      background-color: #191812 !important;
+    }
+
+    /* Remove a marca/faixa metade dourada de faq-wave.svg que partia o card ao abrir */
+    .faq-single-card .faq-image-wrap,
+    .faq-single-card .faq-image {
+      display: none !important;
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+
+    .faq-single-card .faq-title {
+      cursor: pointer !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      touch-action: manipulation !important;
+    }
+
+    .faq-single-card .faq-que-arrow-wrap {
+      background-color: #f5c518 !important;
+      flex-shrink: 0 !important;
+      transition: background-color 0.32s ease, transform 0.32s ease !important;
+    }
+
+    .faq-single-card .faq-que-arrow-1,
+    .faq-single-card .faq-que-arrow-2 {
+      background-color: #0a0a0c !important;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background-color 0.32s ease !important;
+    }
+
+    /* Fechado: ícone + (barra horizontal + barra vertical visível em 0deg) */
+    .faq-single-card .faq-que-arrow-2 {
+      transform: rotate(0deg) scaleY(1) !important;
+      opacity: 1 !important;
+    }
+
+    /* Aberto: caixa branca + ícone - (barra vertical recolhe suavemente) */
+    .faq-single-card.is-faq-open .faq-que-arrow-wrap {
+      background-color: #ffffff !important;
+    }
+
+    .faq-single-card.is-faq-open .faq-que-arrow-1 {
+      background-color: #0a0a0c !important;
+    }
+
+    .faq-single-card.is-faq-open .faq-que-arrow-2 {
+      transform: rotate(90deg) scaleY(0) !important;
+      opacity: 0 !important;
+    }
+
+    /* Abertura e fechamento suaves com texto surgindo de forma fluida */
+    .faq-single-card .faq-answer {
+      height: auto !important;
+      max-height: 0px;
+      opacity: 0;
+      overflow: hidden !important;
+      transition:
+        max-height 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease !important;
+      will-change: max-height, opacity;
+    }
+
+    .faq-single-card .faq-ans-text {
+      transform: translateY(-10px);
+      opacity: 0;
+      padding-top: 6px !important;
+      padding-bottom: 14px !important;
+      transition:
+        transform 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s ease !important;
+    }
+
+    .faq-single-card.is-faq-open .faq-ans-text {
+      transform: translateY(0);
+      opacity: 1;
+      transition-delay: 0.05s;
+    }
+
+    /* ==========================================================================
+       DIFERENCIAIS: MOLDURA/FUNDO ACOMPANHA 100% DA ALTURA DO CONTEÚDO
+       ========================================================================== */
+    .award-single-card-wrap {
+      position: relative !important;
+      overflow: hidden !important;
+      border-radius: var(--_border-radius---large-2, 20px) !important;
+    }
+
+    .award-ab-bg-color-wrap {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    .award-ab-bg-color {
+      width: 100% !important;
+      height: 100% !important;
+    }
+
+    @media screen and (max-width: 767px) {
+      .award-content-padding {
+        padding: 24px 20px !important;
+      }
+
+      .award-content-wrap {
+        gap: 12px !important;
+      }
+
+      .award-medium-text {
+        white-space: normal !important;
+        word-break: break-word !important;
+      }
+
+      .award-date-text {
+        margin-top: 2px !important;
+      }
     }
 
     .faq-convenio-img.totalpass {
@@ -1109,6 +1249,21 @@
       z-index: 1 !important;
       transform-origin: center center;
       will-change: transform, opacity;
+    }
+
+    @media screen and (max-width: 767px) {
+      .home-hero-bg-block {
+        min-height: 100svh !important;
+        height: 100svh !important;
+        max-height: 100svh !important;
+        will-change: auto !important;
+      }
+
+      #hero-bg-video,
+      .home-hero-image,
+      .home-hero-video {
+        will-change: auto !important;
+      }
     }
 
     .home-hero-bg-block ~ .section,
@@ -1209,6 +1364,7 @@
       .section.marque ~ .section:not(.marque):first-of-type {
         margin-top: -50px !important;
         padding-top: 130px !important;
+        overflow: visible !important;
       }
     }
 
@@ -1475,7 +1631,7 @@
       .section-modalidades .sf-modalidade-card {
         height: 345px !important;
         border-radius: 20px !important;
-        box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.4) !important;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.55) !important;
         transition: none !important;
         transform: none !important;
         will-change: auto !important;
@@ -1917,7 +2073,7 @@
 
     .loc-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
       gap: 34px;
       margin-top: 44px;
       width: 100%;
@@ -1932,6 +2088,10 @@
       display: flex;
       flex-direction: column;
       gap: 22px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
       transition: transform 0.3s ease, border-color 0.3s ease;
     }
 
@@ -1954,6 +2114,13 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .loc-maps-title-wrap > div:last-child {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .loc-icon-pill {
@@ -1988,6 +2155,14 @@
       line-height: 1.4 !important;
       letter-spacing: 0.1px !important;
       text-shadow: none !important;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .loc-maps-address a {
+      color: inherit !important;
+      text-decoration: none !important;
+      pointer-events: none;
     }
 
     .loc-status-pill {
@@ -2118,6 +2293,9 @@
       display: flex;
       flex-direction: column;
       gap: 24px;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .loc-info-card {
@@ -2126,6 +2304,10 @@
       border-radius: 24px;
       padding: 28px;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
 
     .loc-card-title-wrap {
@@ -2308,25 +2490,91 @@
 
     @media screen and (max-width: 991px) {
       .loc-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 22px;
+        margin-top: 28px;
+        width: 100%;
       }
       .loc-iframe-wrap {
+        width: 100%;
+        max-width: 100%;
         height: 320px;
       }
     }
 
-    @media screen and (max-width: 479px) {
-      .loc-card-maps, .loc-info-card {
-        padding: 16px;
-        border-radius: 18px;
+    @media screen and (max-width: 767px) {
+      #localizacao .container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+      .localizacao-block .service-title-wrap {
+        margin-bottom: 24px !important;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+      .loc-card-maps,
+      .loc-info-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 16px !important;
+        border-radius: 20px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
       }
       .loc-iframe-wrap {
-        height: 270px;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 265px !important;
+        border-radius: 16px !important;
+      }
+      .loc-maps-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-bottom: 14px;
+      }
+      .loc-maps-title {
+        font-size: 16px !important;
+      }
+      .loc-maps-address {
+        font-size: 13px !important;
+      }
+      .loc-card-title-wrap {
+        gap: 12px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+      }
+      .loc-card-title {
+        font-size: 15.5px !important;
+      }
+      .loc-hour-item {
+        padding: 10px 12px !important;
+        font-size: 13.5px !important;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .loc-social-btn {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 12px 14px !important;
+        gap: 12px !important;
+      }
+      .loc-social-icon {
+        width: 42px !important;
+        height: 42px !important;
+      }
+      .loc-social-title {
+        font-size: 14.5px !important;
+      }
+      .loc-social-desc {
+        font-size: 11.5px !important;
       }
       .loc-action-btn {
-        width: 100%;
-        flex: 1 1 100%;
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        padding: 13px 16px !important;
+        font-size: 14px !important;
       }
     }
 
@@ -2858,43 +3106,72 @@
 
     @media screen and (max-width: 767px) {
       .navbar {
-        padding-top: 10px !important;
-        padding-bottom: 10px !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
+      }
+
+      .navbar .container {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
       }
 
       .navbar.navbar-scrolled {
         background-color: rgba(10, 10, 12, 0.96) !important;
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
+        padding-top: 7px !important;
+        padding-bottom: 7px !important;
       }
 
       .navbar-wrapper {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         gap: 8px !important;
         flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
       }
 
       .navbar-logo-link {
-        flex-shrink: 1 !important;
+        flex: 1 1 auto !important;
         min-width: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        max-width: calc(100% - 166px) !important;
       }
 
       .navbar-logo-link .image {
-        max-width: clamp(112px, 31vw, 148px) !important;
-        max-height: 40px !important;
+        width: auto !important;
+        height: 36px !important;
+        max-width: 168px !important;
+        max-height: 38px !important;
+        object-fit: contain !important;
       }
 
       .nav-button-wrapper {
-        gap: 6px !important;
+        gap: 7px !important;
+        flex-shrink: 0 !important;
+        margin-left: auto !important;
+      }
+
+      .menu-button {
+        margin: 0 !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+      }
+
+      .nav-button-wrap {
         flex-shrink: 0 !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav {
-        padding: 7px 26px 7px 12px !important;
-        font-size: 10.5px !important;
-        letter-spacing: 0.35px !important;
-        border-width: 2px !important;
+        padding: 7px 22px 7px 11px !important;
+        font-size: 10px !important;
+        letter-spacing: 0.25px !important;
+        border-width: 1.5px !important;
         white-space: nowrap !important;
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
@@ -2906,12 +3183,12 @@
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav svg {
-        width: 15px !important;
-        height: 15px !important;
+        width: 14px !important;
+        height: 14px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav .fb-uiv-arr-1 {
-        right: 8px !important;
+        right: 7px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav:hover,
@@ -2931,13 +3208,13 @@
       .nav-button-wrap .fb-uiv-animated-btn--nav:hover .fb-uiv-arr-2,
       .nav-button-wrap .fb-uiv-animated-btn--nav:active .fb-uiv-arr-2,
       .nav-button-wrap .fb-uiv-animated-btn--nav.is-touch-hover .fb-uiv-arr-2 {
-        left: 8px !important;
+        left: 7px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav:hover .fb-uiv-text,
       .nav-button-wrap .fb-uiv-animated-btn--nav:active .fb-uiv-text,
       .nav-button-wrap .fb-uiv-animated-btn--nav.is-touch-hover .fb-uiv-text {
-        transform: translateX(10px) !important;
+        transform: translateX(9px) !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav:hover .fb-uiv-circle,
@@ -2950,26 +3227,40 @@
     }
 
     @media screen and (max-width: 479px) {
+      .navbar .container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+
       .navbar-wrapper {
-        padding-left: 8px !important;
-        padding-right: 8px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
         gap: 6px !important;
       }
 
+      .navbar-logo-link {
+        max-width: calc(100% - 158px) !important;
+      }
+
       .navbar-logo-link .image {
-        max-width: 118px !important;
-        max-height: 36px !important;
+        height: 32px !important;
+        max-width: 152px !important;
+        max-height: 34px !important;
+      }
+
+      .nav-button-wrapper {
+        gap: 6px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav {
-        padding: 6px 22px 6px 10px !important;
-        font-size: 9.5px !important;
-        letter-spacing: 0.25px !important;
+        padding: 6px 20px 6px 9px !important;
+        font-size: 9px !important;
+        letter-spacing: 0.2px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav svg {
-        width: 13px !important;
-        height: 13px !important;
+        width: 12px !important;
+        height: 12px !important;
       }
 
       .nav-button-wrap .fb-uiv-animated-btn--nav .fb-uiv-arr-1 {
@@ -2991,8 +3282,29 @@
       }
 
       .custom-hamburger-ball {
-        width: 38px !important;
-        height: 38px !important;
+        width: 36px !important;
+        height: 36px !important;
+      }
+    }
+
+    @media screen and (max-width: 370px) {
+      .navbar .container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+
+      .navbar-logo-link {
+        max-width: calc(100% - 148px) !important;
+      }
+
+      .navbar-logo-link .image {
+        height: 29px !important;
+        max-width: 138px !important;
+      }
+
+      .nav-button-wrap .fb-uiv-animated-btn--nav {
+        padding: 5px 18px 5px 8px !important;
+        font-size: 8.5px !important;
       }
     }
   </style>
@@ -4366,7 +4678,7 @@
             </div>
           </div>
           <p class="paragraph-small" style="text-align: center; color: rgba(255,255,255,0.55); margin-top: 8px;">
-            * Valores referenciais &mdash; consulte condi&ccedil;&otilde;es vigentes e promo&ccedil;&otilde;es da semana direto pelo WhatsApp (11) 95815-6025.
+            * Valores referenciais &mdash; entre em contato com a recep&ccedil;&atilde;o para consultar condi&ccedil;&otilde;es vigentes e promo&ccedil;&otilde;es da semana.
           </p>
         </div>
       </div>
@@ -4593,7 +4905,7 @@
               </div>
               <div class="faq-convenios-footer-note">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #f5c518; flex-shrink: 0;"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-                <span>Acesso completo &agrave; muscula&ccedil;&atilde;o, cardio e aulas coletivas. Consulte a categoria aceita pelo WhatsApp (11) 95815-6025.</span>
+                <span>Acesso completo &agrave; muscula&ccedil;&atilde;o, cardio e aulas coletivas. Consulte a categoria aceita diretamente com a recep&ccedil;&atilde;o.</span>
               </div>
             </div>
           </div>
@@ -5132,7 +5444,76 @@
       if (prevBtn) prevBtn.addEventListener('click', function (e) { e.preventDefault(); prevSlide(); restartAutoPlay(); });
       dots.forEach(function (dot, i) { dot.addEventListener('click', function (e) { e.preventDefault(); updateCarousel(i); restartAutoPlay(); }); });
       track.querySelectorAll('.design-card-zoom-btn').forEach(function (btn, i) { btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openLightbox(i); }); });
-      cards.forEach(function (card, i) { card.addEventListener('click', function () { if (i === currentIndex) openLightbox(i); else { updateCarousel(i); restartAutoPlay(); } }); });
+      var wasSwiping = false;
+      cards.forEach(function (card, i) {
+        card.addEventListener('click', function () {
+          if (wasSwiping) return;
+          if (i === currentIndex) openLightbox(i);
+          else { updateCarousel(i); restartAutoPlay(); }
+        });
+      });
+
+      // Swipe por touch e arraste horizontal no Carrossel da Estrutura (esquerda/direita)
+      var swipeStartX = 0;
+      var swipeStartY = 0;
+      var isPointerDragging = false;
+
+      function handleSwipeEnd(dx, dy) {
+        if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          wasSwiping = true;
+          if (dx < 0) { nextSlide(); } else { prevSlide(); }
+          restartAutoPlay();
+          setTimeout(function () { wasSwiping = false; }, 260);
+        }
+      }
+
+      track.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        stopAutoPlay();
+      }, { passive: true });
+
+      track.addEventListener('touchend', function (e) {
+        if (!e.changedTouches || !e.changedTouches.length) { startAutoPlay(); return; }
+        var dx = e.changedTouches[0].clientX - swipeStartX;
+        var dy = e.changedTouches[0].clientY - swipeStartY;
+        handleSwipeEnd(dx, dy);
+        if (!wasSwiping) startAutoPlay();
+      }, { passive: true });
+
+      track.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'touch') return;
+        isPointerDragging = true;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+      });
+
+      window.addEventListener('pointerup', function (e) {
+        if (!isPointerDragging || e.pointerType === 'touch') return;
+        isPointerDragging = false;
+        handleSwipeEnd(e.clientX - swipeStartX, e.clientY - swipeStartY);
+      });
+
+      // Swipe por touch também dentro do Lightbox ampliado
+      if (lightbox) {
+        var lbStartX = 0;
+        var lbStartY = 0;
+        lightbox.addEventListener('touchstart', function (e) {
+          if (!isLightboxOpen || !e.touches || !e.touches.length) return;
+          lbStartX = e.touches[0].clientX;
+          lbStartY = e.touches[0].clientY;
+        }, { passive: true });
+        lightbox.addEventListener('touchend', function (e) {
+          if (!isLightboxOpen || !e.changedTouches || !e.changedTouches.length) return;
+          var dx = e.changedTouches[0].clientX - lbStartX;
+          var dy = e.changedTouches[0].clientY - lbStartY;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+            if (dx < 0) updateLightboxContent(lightboxIndex + 1);
+            else updateLightboxContent(lightboxIndex - 1);
+          }
+        }, { passive: true });
+      }
       window.addEventListener('keydown', function (e) {
         if (isLightboxOpen) {
           if (e.key === 'Escape') closeLightbox();
@@ -5199,19 +5580,31 @@
       var closeBtn = document.getElementById('radial-menu-close');
       if (!navbar || !trigger || !menu) return;
       var hero = document.getElementById('hero') || document.querySelector('.section.home-hero');
-      var scrollThreshold = 0;
+      var scrollThreshold = 300;
+      var lastNavScrolled = null;
+      var lastNavWidth = window.innerWidth;
       function updateScrollThreshold() {
         if (!hero) hero = document.getElementById('hero') || document.querySelector('.section.home-hero');
         var heroHeight = hero ? hero.offsetHeight : 0;
-        scrollThreshold = heroHeight > 100 ? Math.round(heroHeight / 2) : Math.round((window.innerHeight || 800) / 2);
+        scrollThreshold = heroHeight > 100 ? Math.min(340, Math.round(heroHeight * 0.45)) : Math.round((window.innerHeight || 800) * 0.45);
       }
       function updateNavbarOnScroll() {
-        var scrollY = window.pageYOffset || document.documentElement.scrollTop;
-        if (scrollThreshold <= 0) updateScrollThreshold();
-        navbar.classList.toggle('navbar-scrolled', scrollY >= scrollThreshold);
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var shouldScroll = scrollY >= scrollThreshold;
+        if (shouldScroll !== lastNavScrolled) {
+          lastNavScrolled = shouldScroll;
+          if (shouldScroll) navbar.classList.add('navbar-scrolled');
+          else navbar.classList.remove('navbar-scrolled');
+        }
       }
       updateScrollThreshold();
-      window.addEventListener('resize', updateScrollThreshold, { passive: true });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastNavWidth) {
+          lastNavWidth = window.innerWidth;
+          updateScrollThreshold();
+          updateNavbarOnScroll();
+        }
+      }, { passive: true });
       window.addEventListener('load', function () { updateScrollThreshold(); updateNavbarOnScroll(); }, { passive: true });
       window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
       updateNavbarOnScroll();
@@ -5409,7 +5802,14 @@
         }
       }
 
+      var lastMeasuredWidth = window.innerWidth;
+
       function onResize() {
+        if (window.innerWidth === lastMeasuredWidth && metrics) {
+          // Ignora resize apenas de altura da barra de endereço do iOS/Android durante o scroll
+          return;
+        }
+        lastMeasuredWidth = window.innerWidth;
         measureStaticMetrics();
         onScroll();
       }
@@ -5417,11 +5817,72 @@
       window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('resize', onResize, { passive: true });
       window.addEventListener('orientationchange', function () {
-        setTimeout(onResize, 150);
+        setTimeout(function () {
+          lastMeasuredWidth = -1;
+          onResize();
+        }, 180);
       }, { passive: true });
-      window.addEventListener('load', onResize, { passive: true });
+      window.addEventListener('load', function () {
+        lastMeasuredWidth = -1;
+        onResize();
+      }, { passive: true });
       measureStaticMetrics();
       updateModalidadesSync();
+    })();
+  </script>
+
+  <!-- Pausa o vídeo HD e oculta camada sticky da Hero fora da tela no mobile (elimina disputa de GPU/travamentos nas Modalidades) -->
+  <script id="fb-hero-offscreen-perf">
+    (function () {
+      var heroEl = document.getElementById('hero');
+      var videoEl = document.getElementById('hero-bg-video');
+      if (!heroEl) return;
+
+      var cachedIsMobile = window.innerWidth <= 767;
+      var cachedLimit = 760;
+      var lastW = window.innerWidth;
+      var hiddenOffscreen = false;
+
+      function measureBounds() {
+        cachedIsMobile = window.innerWidth <= 767;
+        var h = heroEl.offsetHeight || 820;
+        cachedLimit = cachedIsMobile ? Math.max(h + 40, 740) : (h + 120);
+      }
+
+      function syncHeroPerf() {
+        var sy = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var isOffscreen = sy >= cachedLimit;
+
+        if (isOffscreen) {
+          if (!hiddenOffscreen) {
+            hiddenOffscreen = true;
+            if (videoEl && !videoEl.paused) {
+              try { videoEl.pause(); } catch (e) {}
+            }
+            if (cachedIsMobile) {
+              heroEl.style.visibility = 'hidden';
+            }
+          }
+        } else if (hiddenOffscreen) {
+          hiddenOffscreen = false;
+          if (heroEl.style.visibility) heroEl.style.visibility = '';
+          if (videoEl && videoEl.paused) {
+            var p = videoEl.play();
+            if (p && p.catch) p.catch(function () {});
+          }
+        }
+      }
+
+      measureBounds();
+      window.addEventListener('scroll', syncHeroPerf, { passive: true });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth !== lastW) {
+          lastW = window.innerWidth;
+          measureBounds();
+          syncHeroPerf();
+        }
+      }, { passive: true });
+      syncHeroPerf();
     })();
   </script>
 
@@ -5619,6 +6080,7 @@
       }
 
       function requestTick() {
+        if (window.innerWidth <= 991) return;
         if (!rafId) rafId = requestAnimationFrame(tick);
       }
 
@@ -5626,7 +6088,13 @@
       currentT = targetT;
       applyTransform(currentT);
       window.addEventListener('scroll', requestTick, { passive: true });
-      window.addEventListener('resize', requestTick, { passive: true });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth <= 991) {
+          computeTarget();
+          return;
+        }
+        requestTick();
+      }, { passive: true });
     })();
   </script>
 
@@ -5722,28 +6190,27 @@
         }
       }
 
-      function updateSpotlightIfUnder(x, y) {
+      function updateSpotlightIfUnder(x, y, hitEl) {
+        if (!hitEl || !hitEl.closest || !hitEl.closest('#fb-cta-spotlight')) return;
         if (!spotlightBox) spotlightBox = document.getElementById('fb-cta-spotlight');
         if (!spotlightBox) return;
         var r = spotlightBox.getBoundingClientRect();
-        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
-          spotlightBox.style.setProperty('--mx', Math.round(x - r.left) + 'px');
-          spotlightBox.style.setProperty('--my', Math.round(y - r.top) + 'px');
-        }
+        spotlightBox.style.setProperty('--mx', Math.round(x - r.left) + 'px');
+        spotlightBox.style.setProperty('--my', Math.round(y - r.top) + 'px');
       }
 
       function resolveTargetAtPoint(x, y) {
         var el = document.elementFromPoint(x, y);
-        return el && el.closest ? el.closest(BTN_SELECTOR) : null;
+        return { raw: el, target: (el && el.closest) ? el.closest(BTN_SELECTOR) : null };
       }
 
       document.addEventListener('touchstart', function (e) {
         var t = e.touches && e.touches[0];
         if (!t) return;
         movedDuringTouch = false;
-        var target = (e.target && e.target.closest) ? e.target.closest(BTN_SELECTOR) : resolveTargetAtPoint(t.clientX, t.clientY);
+        var target = (e.target && e.target.closest) ? e.target.closest(BTN_SELECTOR) : resolveTargetAtPoint(t.clientX, t.clientY).target;
         setActive(target);
-        updateSpotlightIfUnder(t.clientX, t.clientY);
+        updateSpotlightIfUnder(t.clientX, t.clientY, e.target);
       }, { passive: true });
 
       document.addEventListener('touchmove', function (e) {
@@ -5755,9 +6222,9 @@
         if (!moveRaf) {
           moveRaf = requestAnimationFrame(function () {
             moveRaf = null;
-            var target = resolveTargetAtPoint(pendingX, pendingY);
-            setActive(target);
-            updateSpotlightIfUnder(pendingX, pendingY);
+            var hit = resolveTargetAtPoint(pendingX, pendingY);
+            setActive(hit.target);
+            updateSpotlightIfUnder(pendingX, pendingY, hit.raw);
           });
         }
       }, { passive: true });
@@ -5789,17 +6256,71 @@
     })();
   </script>
 
-  <script>
+  <script id="fb-faq-accordion-script">
     (function () {
-      document.querySelectorAll('.faq-single-card').forEach(function (card) {
-        var title = card.querySelector('.faq-title'), ans = card.querySelector('.faq-answer'), a2 = card.querySelector('.faq-que-arrow-2');
-        if (!title || !ans) return;
-        ans.style.overflow = 'hidden'; ans.style.transition = 'max-height 0.35s ease, opacity 0.3s ease';
-        ans.style.maxHeight = '0px'; ans.style.opacity = '0'; title.style.cursor = 'pointer';
-        title.addEventListener('click', function () {
-          var open = card.classList.toggle('is-faq-open');
-          if (open) { ans.style.maxHeight = ans.scrollHeight + 40 + 'px'; ans.style.opacity = '1'; if (a2) a2.style.transform = 'rotate(0deg)'; }
-          else { ans.style.maxHeight = '0px'; ans.style.opacity = '0'; if (a2) a2.style.transform = 'rotate(90deg)'; }
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.faq-single-card'));
+      if (!cards.length) return;
+
+      function closeCard(card) {
+        var ans = card.querySelector('.faq-answer');
+        card.classList.remove('is-faq-open');
+        card.setAttribute('aria-expanded', 'false');
+        if (ans) {
+          ans.style.height = 'auto';
+          ans.style.maxHeight = '0px';
+          ans.style.opacity = '0';
+        }
+      }
+
+      function openCard(card) {
+        var ans = card.querySelector('.faq-answer');
+        card.classList.add('is-faq-open');
+        card.setAttribute('aria-expanded', 'true');
+        if (ans) {
+          ans.style.height = 'auto';
+          var targetH = Math.max(ans.scrollHeight, 80) + 28;
+          ans.style.maxHeight = targetH + 'px';
+          ans.style.opacity = '1';
+        }
+      }
+
+      cards.forEach(function (card) {
+        var ans = card.querySelector('.faq-answer');
+        var a2 = card.querySelector('.faq-que-arrow-2');
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-expanded', 'false');
+        if (a2) {
+          a2.style.transform = '';
+          a2.style.opacity = '';
+        }
+        if (ans) {
+          ans.style.height = 'auto';
+          ans.style.maxHeight = '0px';
+          ans.style.opacity = '0';
+        }
+
+        function handleToggle(e) {
+          if (e) {
+            e.stopPropagation();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          }
+          var willOpen = !card.classList.contains('is-faq-open');
+          cards.forEach(function (other) {
+            if (other !== card && other.classList.contains('is-faq-open')) {
+              closeCard(other);
+            }
+          });
+          if (willOpen) openCard(card);
+          else closeCard(card);
+        }
+
+        card.addEventListener('click', handleToggle, true);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleToggle(e);
+          }
         });
       });
     })();
