@@ -814,7 +814,8 @@
       display: none;
     }
 
-    .step4-validation-banner {
+    .step4-validation-banner,
+    .step-validation-banner {
       display: none;
       margin-top: 14px;
       padding: 11px 14px;
@@ -829,8 +830,15 @@
       gap: 8px;
     }
 
-    .step4-validation-banner.is-visible {
+    .step4-validation-banner.is-visible,
+    .step-validation-banner.is-visible {
       display: flex;
+    }
+
+    .voucher-row-val.is-pending {
+      color: #7c7974 !important;
+      font-weight: 500 !important;
+      font-style: italic;
     }
 
     .form-input.is-invalid {
@@ -1731,26 +1739,26 @@
           <div class="mw-progress-fill" id="mw-progress-fill" style="width: 20%;"></div>
         </div>
         <div class="mw-live-summary" aria-label="Resumo da seleção atual">
-          <span class="mw-chip"><strong id="mw-sum-mod">Musculação</strong></span>
+          <span class="mw-chip"><strong id="mw-sum-mod">Modalidade</strong></span>
           <span class="mw-sep">&bull;</span>
-          <span class="mw-chip" id="mw-sum-date">--</span>
+          <span class="mw-chip" id="mw-sum-date">Dia</span>
           <span class="mw-sep">&bull;</span>
-          <span class="mw-chip"><strong id="mw-sum-time">19:00</strong></span>
+          <span class="mw-chip"><strong id="mw-sum-time">Horário</strong></span>
         </div>
         <div class="mw-tabs" role="tablist" aria-label="Etapas do agendamento">
           <button type="button" class="mw-tab-btn is-active" data-wizard-tab="1" onclick="goToWizardStep(1)">
             <span class="mw-tab-num">1</span>
             <span>Treino</span>
           </button>
-          <button type="button" class="mw-tab-btn" data-wizard-tab="2" onclick="goToWizardStep(2)">
+          <button type="button" class="mw-tab-btn is-locked" data-wizard-tab="2" aria-disabled="true" onclick="goToWizardStep(2)">
             <span class="mw-tab-num">2</span>
             <span>Dia</span>
           </button>
-          <button type="button" class="mw-tab-btn" data-wizard-tab="3" onclick="goToWizardStep(3)">
+          <button type="button" class="mw-tab-btn is-locked" data-wizard-tab="3" aria-disabled="true" onclick="goToWizardStep(3)">
             <span class="mw-tab-num">3</span>
             <span>Horário</span>
           </button>
-          <button type="button" class="mw-tab-btn" data-wizard-tab="4" onclick="goToWizardStep(4)">
+          <button type="button" class="mw-tab-btn is-locked" data-wizard-tab="4" aria-disabled="true" onclick="goToWizardStep(4)">
             <span class="mw-tab-num">4</span>
             <span>Dados</span>
           </button>
@@ -1777,7 +1785,7 @@
 
             <div class="modalities-grid" id="modalities-container">
               <!-- Musculação -->
-              <div class="modality-option selected" data-modality="Musculação" onclick="selectModality(this)">
+              <div class="modality-option" data-modality="Musculação" onclick="selectModality(this)">
                 <div class="modality-top-row">
                   <div class="modality-icon-pill">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1868,8 +1876,10 @@
               </div>
             </div>
 
+            <div id="step1-validation-msg" class="step-validation-banner" role="alert" aria-live="polite"></div>
+
             <div class="step-wizard-nav only-next">
-              <button type="button" class="wizard-btn-next" onclick="goToWizardStep(2)">
+              <button type="button" class="wizard-btn-next" id="btn-step1-next" onclick="advanceFromStep(1)">
                 <span>Avançar para o Dia</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
@@ -1899,12 +1909,14 @@
               <strong>Horário de funcionamento:</strong> Seg a Sex 06h às 22h &bull; Sáb e Feriados 09h às 13h &bull; Domingos fechado.
             </div>
 
+            <div id="step2-validation-msg" class="step-validation-banner" role="alert" aria-live="polite"></div>
+
             <div class="step-wizard-nav">
               <button type="button" class="wizard-btn-prev" onclick="goToWizardStep(1)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span>Voltar</span>
               </button>
-              <button type="button" class="wizard-btn-next" onclick="goToWizardStep(3)">
+              <button type="button" class="wizard-btn-next" id="btn-step2-next" onclick="advanceFromStep(2)">
                 <span>Avançar para Horário</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
@@ -1932,12 +1944,14 @@
               <!-- Preenchido via JS -->
             </div>
 
+            <div id="step3-validation-msg" class="step-validation-banner" role="alert" aria-live="polite"></div>
+
             <div class="step-wizard-nav">
               <button type="button" class="wizard-btn-prev" onclick="goToWizardStep(2)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span>Voltar</span>
               </button>
-              <button type="button" class="wizard-btn-next" onclick="goToWizardStep(4)">
+              <button type="button" class="wizard-btn-next" id="btn-step3-next" onclick="advanceFromStep(3)">
                 <span>Avançar para Dados</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
@@ -2067,15 +2081,15 @@
             <div class="voucher-details-box">
               <div class="voucher-row">
                 <span class="voucher-row-label">Modalidade:</span>
-                <span class="voucher-row-val highlight" id="sum-modality">Musculação</span>
+                <span class="voucher-row-val highlight is-pending" id="sum-modality">A escolher</span>
               </div>
               <div class="voucher-row">
                 <span class="voucher-row-label">Data:</span>
-                <span class="voucher-row-val" id="sum-date">Carregando...</span>
+                <span class="voucher-row-val is-pending" id="sum-date">A escolher</span>
               </div>
               <div class="voucher-row">
                 <span class="voucher-row-label">Horário:</span>
-                <span class="voucher-row-val highlight" id="sum-time">19:00</span>
+                <span class="voucher-row-val highlight is-pending" id="sum-time">A escolher</span>
               </div>
               <div class="voucher-row" id="sum-row-name" style="display: none;">
                 <span class="voucher-row-label">Aluno(a):</span>
@@ -2253,9 +2267,9 @@
 
     const state = {
       step: 1,
-      modality: "Musculação",
+      modality: null,
       selectedDate: null,
-      selectedTime: "19:00",
+      selectedTime: null,
       periodFilter: "all",
       userName: "",
       userPhone: "",
@@ -2341,20 +2355,26 @@
       goToWizardStep(1, false);
     });
 
-    function clearStep4Validation() {
-      const banner = document.getElementById("step4-validation-msg");
-      const nameInput = document.getElementById("user-name");
-      const phoneInput = document.getElementById("user-phone");
+    function clearStepValidation(stepNum) {
+      const banner = document.getElementById(`step${stepNum}-validation-msg`);
       if (banner) {
         banner.textContent = "";
         banner.classList.remove("is-visible");
       }
-      if (nameInput) nameInput.classList.remove("is-invalid");
-      if (phoneInput) phoneInput.classList.remove("is-invalid");
+      if (stepNum === 4) {
+        const nameInput = document.getElementById("user-name");
+        const phoneInput = document.getElementById("user-phone");
+        if (nameInput) nameInput.classList.remove("is-invalid");
+        if (phoneInput) phoneInput.classList.remove("is-invalid");
+      }
     }
 
-    function showStep4Validation(message, inputEl) {
-      const banner = document.getElementById("step4-validation-msg");
+    function clearStep4Validation() {
+      clearStepValidation(4);
+    }
+
+    function showStepValidation(stepNum, message, inputEl) {
+      const banner = document.getElementById(`step${stepNum}-validation-msg`);
       if (banner) {
         banner.textContent = message;
         banner.classList.add("is-visible");
@@ -2362,59 +2382,119 @@
       if (inputEl) {
         inputEl.classList.add("is-invalid");
         inputEl.focus();
+      } else if (window.innerWidth > 991) {
+        const stepIds = { 1: "step-card-modality", 2: "step-card-date", 3: "step-card-time", 4: "step-card-user" };
+        const card = document.getElementById(stepIds[stepNum]);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
       }
+    }
+
+    function showStep4Validation(message, inputEl) {
+      showStepValidation(4, message, inputEl);
+    }
+
+    function isStepComplete(stepNum) {
+      const nameInput = document.getElementById("user-name");
+      const phoneInput = document.getElementById("user-phone");
+      const name = nameInput ? nameInput.value.trim() : "";
+      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+      if (stepNum === 1) return Boolean(state.modality);
+      if (stepNum === 2) return Boolean(state.selectedDate);
+      if (stepNum === 3) return Boolean(state.selectedTime);
+      if (stepNum === 4) return name.length >= 2 && phoneDigits.length >= 10;
+      return false;
     }
 
     function isPersonalDataReady() {
-      const nameInput = document.getElementById("user-name");
-      const phoneInput = document.getElementById("user-phone");
-      const name = nameInput ? nameInput.value.trim() : "";
-      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
-      return Boolean(state.modality && state.selectedDate && state.selectedTime && name.length >= 2 && phoneDigits.length >= 10);
+      return isStepComplete(1) && isStepComplete(2) && isStepComplete(3) && isStepComplete(4);
+    }
+
+    function isTabUnlocked(tabNum) {
+      if (tabNum <= 1) return true;
+      for (let s = 1; s < tabNum; s++) {
+        if (!isStepComplete(s)) return false;
+      }
+      return true;
     }
 
     function syncSummaryTabLock() {
-      const tab5 = document.querySelector('.mw-tab-btn[data-wizard-tab="5"]');
-      if (!tab5) return;
-      const unlocked = isPersonalDataReady();
-      tab5.classList.toggle("is-locked", !unlocked);
-      tab5.setAttribute("aria-disabled", unlocked ? "false" : "true");
+      document.querySelectorAll(".mw-tab-btn[data-wizard-tab]").forEach(btn => {
+        const s = parseInt(btn.getAttribute("data-wizard-tab"), 10);
+        const unlocked = isTabUnlocked(s);
+        btn.classList.toggle("is-locked", !unlocked);
+        btn.setAttribute("aria-disabled", unlocked ? "false" : "true");
+        btn.classList.toggle("is-done", s < state.step && isStepComplete(s));
+      });
+    }
+
+    function validateStep(stepNum, showFeedback = true) {
+      clearStepValidation(stepNum);
+      if (stepNum === 1) {
+        if (!state.modality) {
+          if (showFeedback) {
+            if (window.innerWidth <= 991 && state.step !== 1) applyWizardStep(1, false);
+            showStepValidation(1, "Selecione uma modalidade para continuar.");
+          }
+          return false;
+        }
+        return true;
+      }
+      if (stepNum === 2) {
+        if (!state.selectedDate) {
+          if (showFeedback) {
+            if (window.innerWidth <= 991 && state.step !== 2) applyWizardStep(2, false);
+            showStepValidation(2, "Escolha o dia da sua aula para continuar.");
+          }
+          return false;
+        }
+        return true;
+      }
+      if (stepNum === 3) {
+        if (!state.selectedTime) {
+          if (showFeedback) {
+            if (window.innerWidth <= 991 && state.step !== 3) applyWizardStep(3, false);
+            showStepValidation(3, "Selecione um horário para continuar.");
+          }
+          return false;
+        }
+        return true;
+      }
+      if (stepNum === 4) {
+        const nameInput = document.getElementById("user-name");
+        const phoneInput = document.getElementById("user-phone");
+        const name = nameInput ? nameInput.value.trim() : "";
+        const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+        if (name.length < 2) {
+          if (showFeedback) {
+            if (window.innerWidth <= 991 && state.step !== 4) applyWizardStep(4, false);
+            showStepValidation(4, "Por favor, preencha seu nome completo antes de avançar para o resumo.", nameInput);
+          }
+          return false;
+        }
+        if (phoneDigits.length < 10) {
+          if (showFeedback) {
+            if (window.innerWidth <= 991 && state.step !== 4) applyWizardStep(4, false);
+            showStepValidation(4, "Por favor, informe um WhatsApp válido com DDD (10 ou 11 dígitos).", phoneInput);
+          }
+          return false;
+        }
+        return true;
+      }
+      return true;
     }
 
     function validateBeforeSummary(showFeedback = true) {
-      clearStep4Validation();
-      const nameInput = document.getElementById("user-name");
-      const phoneInput = document.getElementById("user-phone");
-      const name = nameInput ? nameInput.value.trim() : "";
-      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
-
-      if (!state.modality) {
-        if (showFeedback) goToWizardStep(1);
-        return false;
-      }
-      if (!state.selectedDate) {
-        if (showFeedback) goToWizardStep(2);
-        return false;
-      }
-      if (!state.selectedTime) {
-        if (showFeedback) goToWizardStep(3);
-        return false;
-      }
-      if (name.length < 2) {
-        if (showFeedback) {
-          goToWizardStep(4, false);
-          showStep4Validation("Por favor, preencha seu nome completo antes de avançar para o resumo.", nameInput);
-        }
-        return false;
-      }
-      if (phoneDigits.length < 10) {
-        if (showFeedback) {
-          goToWizardStep(4, false);
-          showStep4Validation("Por favor, informe um WhatsApp válido com DDD (10 ou 11 dígitos).", phoneInput);
-        }
-        return false;
+      for (let s = 1; s <= 4; s++) {
+        if (!validateStep(s, showFeedback)) return false;
       }
       return true;
+    }
+
+    function advanceFromStep(currentStep) {
+      if (!validateStep(currentStep, true)) return;
+      goToWizardStep(currentStep + 1, true);
     }
 
     function advanceToSummaryStep() {
@@ -2423,14 +2503,7 @@
       goToWizardStep(5, true);
     }
 
-    // Controle do Wizard por Abas (Mobile <= 991px: 5 etapas, Resumo oculto até validar Dados)
-    function goToWizardStep(stepNum, shouldScroll = true) {
-      if (stepNum < 1 || stepNum > 5) return;
-
-      if (stepNum === 5 && !validateBeforeSummary(true)) {
-        return;
-      }
-
+    function applyWizardStep(stepNum, shouldScroll = true) {
       state.step = stepNum;
 
       document.querySelectorAll(".step-card[data-wizard-step]").forEach(card => {
@@ -2448,7 +2521,6 @@
       document.querySelectorAll(".mw-tab-btn[data-wizard-tab]").forEach(btn => {
         const s = parseInt(btn.getAttribute("data-wizard-tab"), 10);
         btn.classList.toggle("is-active", s === stepNum);
-        btn.classList.toggle("is-done", s < stepNum);
         btn.setAttribute("aria-selected", s === stepNum ? "true" : "false");
       });
 
@@ -2470,6 +2542,19 @@
       }
     }
 
+    // Controle do Wizard por Abas (Mobile <= 991px: 5 etapas sequenciais, sem pré-seleção falsa)
+    function goToWizardStep(stepNum, shouldScroll = true) {
+      if (stepNum < 1 || stepNum > 5) return;
+
+      for (let s = 1; s < stepNum; s++) {
+        if (!validateStep(s, true)) {
+          return;
+        }
+      }
+
+      applyWizardStep(stepNum, shouldScroll);
+    }
+
     // Gera os próximos 14 dias abertos (pulando Domingos, quando a Ferro Bruto é fechada)
     function generateDateCards() {
       const container = document.getElementById("dates-slider");
@@ -2480,7 +2565,9 @@
       const startOffset = today.getHours() >= 20 ? 1 : 0;
 
       const minPickerDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-      document.getElementById("date-custom-picker").min = formatLocalIso(minPickerDate);
+      const customPicker = document.getElementById("date-custom-picker");
+      customPicker.min = formatLocalIso(minPickerDate);
+      customPicker.value = "";
 
       let added = 0;
       let offset = startOffset;
@@ -2499,19 +2586,10 @@
         const displayText = `${dayName}, ${dayNumber} de ${monthName}`;
 
         const card = document.createElement("div");
-        card.className = "date-card-btn" + (added === 0 ? " selected" : "");
+        card.className = "date-card-btn";
         card.dataset.dateIso = isoString;
         card.dataset.dateDisplay = displayText;
         card.dataset.dayOfWeek = d.getDay();
-
-        if (added === 0) {
-          state.selectedDate = {
-            iso: isoString,
-            display: displayText,
-            dayOfWeek: d.getDay()
-          };
-          document.getElementById("date-custom-picker").value = isoString;
-        }
 
         card.innerHTML = `
           <div class="date-weekday">${dayName}</div>
@@ -2527,7 +2605,8 @@
             display: displayText,
             dayOfWeek: d.getDay()
           };
-          document.getElementById("date-custom-picker").value = isoString;
+          customPicker.value = isoString;
+          clearStepValidation(2);
           renderTimeSlots(state.periodFilter);
           updateSummary();
         };
@@ -2543,12 +2622,12 @@
       const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
 
       if (d.getDay() === 0) {
-        alert("Aos domingos a Academia Ferro Bruto está fechada. Por favor, escolha de segunda a sábado.");
-        if (state.selectedDate) {
-          document.getElementById("date-custom-picker").value = state.selectedDate.iso;
-        }
+        showStepValidation(2, "Aos domingos a Academia Ferro Bruto está fechada. Escolha um dia de segunda a sábado.");
+        document.getElementById("date-custom-picker").value = state.selectedDate ? state.selectedDate.iso : "";
         return;
       }
+
+      clearStepValidation(2);
 
       const dayName = weekdays[d.getDay()];
       const dayNumber = d.getDate();
@@ -2580,6 +2659,14 @@
 
       const dayOfWeek = state.selectedDate ? state.selectedDate.dayOfWeek : 1;
 
+      // Se o horário já escolhido ficou indisponível para o dia selecionado (ex: sábado), limpa sem pré-selecionar outro
+      if (state.selectedTime) {
+        const chosenHour = parseInt(state.selectedTime.split(":")[0], 10);
+        if ((dayOfWeek === 6 && (chosenHour < 9 || chosenHour >= 13)) || dayOfWeek === 0) {
+          state.selectedTime = null;
+        }
+      }
+
       timeSlots.forEach(slot => {
         if (periodFilter !== "all" && slot.period !== periodFilter) return;
 
@@ -2592,7 +2679,7 @@
         if (dayOfWeek === 0) isDisabled = true;
 
         const btn = document.createElement("div");
-        btn.className = "time-pill-btn" + (slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
+        btn.className = "time-pill-btn" + (state.selectedTime && slot.time === state.selectedTime && !isDisabled ? " selected" : "") + (isDisabled ? " disabled" : "");
         btn.innerHTML = `
           <div class="time-val">${slot.time}</div>
           <div class="time-tag">${isDisabled ? "Fechado" : (hour < 12 ? "Manhã" : hour < 18 ? "Tarde" : "Noite")}</div>
@@ -2603,22 +2690,13 @@
             document.querySelectorAll(".time-pill-btn").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
             state.selectedTime = slot.time;
+            clearStepValidation(3);
             updateSummary();
           };
         }
 
         container.appendChild(btn);
       });
-
-      const activeBtn = container.querySelector(".time-pill-btn.selected");
-      if (!activeBtn) {
-        const firstAvailable = container.querySelector(".time-pill-btn:not(.disabled)");
-        if (firstAvailable) {
-          firstAvailable.classList.add("selected");
-          state.selectedTime = firstAvailable.querySelector(".time-val").innerText;
-          updateSummary();
-        }
-      }
     }
 
     function filterTimes(period, btn) {
@@ -2631,6 +2709,7 @@
       document.querySelectorAll(".modality-option").forEach(el => el.classList.remove("selected"));
       element.classList.add("selected");
       state.modality = element.dataset.modality;
+      clearStepValidation(1);
       updateSummary();
     }
 
@@ -2658,16 +2737,28 @@
     }
 
     function updateSummary() {
-      document.getElementById("sum-modality").innerText = state.modality;
-      document.getElementById("sum-date").innerText = state.selectedDate ? state.selectedDate.display : "A definir";
-      document.getElementById("sum-time").innerText = state.selectedTime || "A definir";
+      const sumModEl = document.getElementById("sum-modality");
+      const sumDateEl = document.getElementById("sum-date");
+      const sumTimeEl = document.getElementById("sum-time");
+      if (sumModEl) {
+        sumModEl.innerText = state.modality || "A escolher";
+        sumModEl.classList.toggle("is-pending", !state.modality);
+      }
+      if (sumDateEl) {
+        sumDateEl.innerText = state.selectedDate ? state.selectedDate.display : "A escolher";
+        sumDateEl.classList.toggle("is-pending", !state.selectedDate);
+      }
+      if (sumTimeEl) {
+        sumTimeEl.innerText = state.selectedTime || "A escolher";
+        sumTimeEl.classList.toggle("is-pending", !state.selectedTime);
+      }
 
       const mwMod = document.getElementById("mw-sum-mod");
       const mwDate = document.getElementById("mw-sum-date");
       const mwTime = document.getElementById("mw-sum-time");
-      if (mwMod) mwMod.innerText = state.modality;
-      if (mwDate) mwDate.innerText = state.selectedDate ? state.selectedDate.display : "--";
-      if (mwTime) mwTime.innerText = state.selectedTime || "--";
+      if (mwMod) mwMod.innerText = state.modality || "Modalidade";
+      if (mwDate) mwDate.innerText = state.selectedDate ? state.selectedDate.display : "Dia";
+      if (mwTime) mwTime.innerText = state.selectedTime || "Horário";
 
       state.userName = document.getElementById("user-name").value;
       state.userPhone = document.getElementById("user-phone").value;
@@ -2688,8 +2779,8 @@
         sumPhoneEl.innerText = cleanPhone || "-";
       }
 
-      if (isPersonalDataReady()) {
-        clearStep4Validation();
+      if (isStepComplete(4)) {
+        clearStepValidation(4);
       }
       syncSummaryTabLock();
     }
