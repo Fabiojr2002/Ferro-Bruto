@@ -810,6 +810,34 @@
       gap: 6px;
     }
 
+    .summary-edit-back-btn {
+      display: none;
+    }
+
+    .step4-validation-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      color: #fecaca;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step4-validation-banner.is-visible {
+      display: flex;
+    }
+
+    .form-input.is-invalid {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.22) !important;
+    }
+
     .summary-badge-free {
       display: inline-flex;
       align-items: center;
@@ -1282,9 +1310,45 @@
       }
 
       .schedule-summary-sticky {
+        display: none !important;
         position: static;
         max-width: 540px;
+        width: 100%;
         margin: 0 auto;
+        animation: wizardStepFade 0.24s ease;
+      }
+
+      .schedule-summary-sticky.wizard-active {
+        display: block !important;
+      }
+
+      .summary-edit-back-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 10px 14px;
+        margin-top: 2px;
+        border-radius: 11px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #d6d2cc;
+        font-family: inherit;
+        font-size: 12.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .summary-edit-back-btn:hover,
+      .summary-edit-back-btn:active,
+      .summary-edit-back-btn.is-touch-hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(245, 197, 24, 0.48);
+        color: #fde047;
+        transform: translateY(-1px);
       }
 
       .faq-accordion-grid {
@@ -1372,8 +1436,8 @@
 
       .mw-tabs {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 6px;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 5px;
       }
 
       .mw-tab-btn {
@@ -1382,18 +1446,25 @@
         align-items: center;
         justify-content: center;
         gap: 2px;
-        padding: 8px 4px;
-        border-radius: 11px;
+        padding: 7px 2px;
+        border-radius: 10px;
         background: rgba(255, 255, 255, 0.035);
         border: 1px solid rgba(255, 255, 255, 0.09);
         color: #a6a3a0;
         font-family: inherit;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 700;
         cursor: pointer;
         transition: all 0.2s ease;
         min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
         -webkit-tap-highlight-color: transparent;
+      }
+
+      .mw-tab-btn.is-locked {
+        opacity: 0.48;
       }
 
       .mw-tab-btn:hover,
@@ -1648,16 +1719,16 @@
 
   <!-- Layout Principal de Agendamento -->
   <main class="container">
-    <form id="booking-form" onsubmit="event.preventDefault(); handleBookingSubmit();">
+    <form id="booking-form" novalidate onsubmit="event.preventDefault(); handleFormSubmit();">
 
       <!-- Mobile Wizard Header & Abas (visível em <= 991px) -->
       <div class="mobile-wizard-shell" id="mobile-wizard-shell">
         <div class="mw-top-row">
-          <span class="mw-counter" id="mw-counter">Etapa 1 de 4</span>
+          <span class="mw-counter" id="mw-counter">Etapa 1 de 5</span>
           <span class="mw-step-name" id="mw-step-name">Modalidade</span>
         </div>
         <div class="mw-progress-track">
-          <div class="mw-progress-fill" id="mw-progress-fill" style="width: 25%;"></div>
+          <div class="mw-progress-fill" id="mw-progress-fill" style="width: 20%;"></div>
         </div>
         <div class="mw-live-summary" aria-label="Resumo da seleção atual">
           <span class="mw-chip"><strong id="mw-sum-mod">Musculação</strong></span>
@@ -1669,7 +1740,7 @@
         <div class="mw-tabs" role="tablist" aria-label="Etapas do agendamento">
           <button type="button" class="mw-tab-btn is-active" data-wizard-tab="1" onclick="goToWizardStep(1)">
             <span class="mw-tab-num">1</span>
-            <span>Modalidade</span>
+            <span>Treino</span>
           </button>
           <button type="button" class="mw-tab-btn" data-wizard-tab="2" onclick="goToWizardStep(2)">
             <span class="mw-tab-num">2</span>
@@ -1682,6 +1753,10 @@
           <button type="button" class="mw-tab-btn" data-wizard-tab="4" onclick="goToWizardStep(4)">
             <span class="mw-tab-num">4</span>
             <span>Dados</span>
+          </button>
+          <button type="button" class="mw-tab-btn is-locked" data-wizard-tab="5" aria-disabled="true" onclick="goToWizardStep(5)">
+            <span class="mw-tab-num">5</span>
+            <span>Resumo</span>
           </button>
         </div>
       </div>
@@ -1937,14 +2012,16 @@
               </div>
             </div>
 
+            <div id="step4-validation-msg" class="step4-validation-banner" role="alert" aria-live="polite"></div>
+
             <div class="step-wizard-nav">
               <button type="button" class="wizard-btn-prev" onclick="goToWizardStep(3)">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                 <span>Voltar</span>
               </button>
-              <button type="submit" class="wizard-btn-next">
-                <span>Confirmar Agendamento</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <button type="button" class="wizard-btn-next" id="btn-advance-to-summary" onclick="advanceToSummaryStep()">
+                <span>Avançar para o Resumo</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
             </div>
           </div>
@@ -1970,6 +2047,10 @@
                 </svg>
                 <span>Reserva registrada na recepção + comprovante no WhatsApp</span>
               </div>
+              <button type="button" class="summary-edit-back-btn" id="btn-edit-from-summary" onclick="goToWizardStep(4)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                <span>Editar dados</span>
+              </button>
             </div>
 
             <div>
@@ -1995,6 +2076,14 @@
               <div class="voucher-row">
                 <span class="voucher-row-label">Horário:</span>
                 <span class="voucher-row-val highlight" id="sum-time">19:00</span>
+              </div>
+              <div class="voucher-row" id="sum-row-name" style="display: none;">
+                <span class="voucher-row-label">Aluno(a):</span>
+                <span class="voucher-row-val" id="sum-name">-</span>
+              </div>
+              <div class="voucher-row" id="sum-row-phone" style="display: none;">
+                <span class="voucher-row-label">WhatsApp:</span>
+                <span class="voucher-row-val" id="sum-phone">-</span>
               </div>
               <div class="voucher-row">
                 <span class="voucher-row-label">Unidade:</span>
@@ -2178,7 +2267,8 @@
       1: "Modalidade",
       2: "Escolha o Dia",
       3: "Escolha o Horário",
-      4: "Seus Dados"
+      4: "Dados Pessoais",
+      5: "Resumo & Confirmar"
     };
 
     const weekdays = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -2251,9 +2341,96 @@
       goToWizardStep(1, false);
     });
 
-    // Controle do Wizard por Abas (Mobile <= 991px)
+    function clearStep4Validation() {
+      const banner = document.getElementById("step4-validation-msg");
+      const nameInput = document.getElementById("user-name");
+      const phoneInput = document.getElementById("user-phone");
+      if (banner) {
+        banner.textContent = "";
+        banner.classList.remove("is-visible");
+      }
+      if (nameInput) nameInput.classList.remove("is-invalid");
+      if (phoneInput) phoneInput.classList.remove("is-invalid");
+    }
+
+    function showStep4Validation(message, inputEl) {
+      const banner = document.getElementById("step4-validation-msg");
+      if (banner) {
+        banner.textContent = message;
+        banner.classList.add("is-visible");
+      }
+      if (inputEl) {
+        inputEl.classList.add("is-invalid");
+        inputEl.focus();
+      }
+    }
+
+    function isPersonalDataReady() {
+      const nameInput = document.getElementById("user-name");
+      const phoneInput = document.getElementById("user-phone");
+      const name = nameInput ? nameInput.value.trim() : "";
+      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+      return Boolean(state.modality && state.selectedDate && state.selectedTime && name.length >= 2 && phoneDigits.length >= 10);
+    }
+
+    function syncSummaryTabLock() {
+      const tab5 = document.querySelector('.mw-tab-btn[data-wizard-tab="5"]');
+      if (!tab5) return;
+      const unlocked = isPersonalDataReady();
+      tab5.classList.toggle("is-locked", !unlocked);
+      tab5.setAttribute("aria-disabled", unlocked ? "false" : "true");
+    }
+
+    function validateBeforeSummary(showFeedback = true) {
+      clearStep4Validation();
+      const nameInput = document.getElementById("user-name");
+      const phoneInput = document.getElementById("user-phone");
+      const name = nameInput ? nameInput.value.trim() : "";
+      const phoneDigits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+
+      if (!state.modality) {
+        if (showFeedback) goToWizardStep(1);
+        return false;
+      }
+      if (!state.selectedDate) {
+        if (showFeedback) goToWizardStep(2);
+        return false;
+      }
+      if (!state.selectedTime) {
+        if (showFeedback) goToWizardStep(3);
+        return false;
+      }
+      if (name.length < 2) {
+        if (showFeedback) {
+          goToWizardStep(4, false);
+          showStep4Validation("Por favor, preencha seu nome completo antes de avançar para o resumo.", nameInput);
+        }
+        return false;
+      }
+      if (phoneDigits.length < 10) {
+        if (showFeedback) {
+          goToWizardStep(4, false);
+          showStep4Validation("Por favor, informe um WhatsApp válido com DDD (10 ou 11 dígitos).", phoneInput);
+        }
+        return false;
+      }
+      return true;
+    }
+
+    function advanceToSummaryStep() {
+      updateSummary();
+      if (!validateBeforeSummary(true)) return;
+      goToWizardStep(5, true);
+    }
+
+    // Controle do Wizard por Abas (Mobile <= 991px: 5 etapas, Resumo oculto até validar Dados)
     function goToWizardStep(stepNum, shouldScroll = true) {
-      if (stepNum < 1 || stepNum > 4) return;
+      if (stepNum < 1 || stepNum > 5) return;
+
+      if (stepNum === 5 && !validateBeforeSummary(true)) {
+        return;
+      }
+
       state.step = stepNum;
 
       document.querySelectorAll(".step-card[data-wizard-step]").forEach(card => {
@@ -2263,6 +2440,11 @@
         card.classList.toggle("active", isCurrent);
       });
 
+      const summaryAside = document.getElementById("summary-section");
+      if (summaryAside) {
+        summaryAside.classList.toggle("wizard-active", stepNum === 5);
+      }
+
       document.querySelectorAll(".mw-tab-btn[data-wizard-tab]").forEach(btn => {
         const s = parseInt(btn.getAttribute("data-wizard-tab"), 10);
         btn.classList.toggle("is-active", s === stepNum);
@@ -2270,12 +2452,14 @@
         btn.setAttribute("aria-selected", s === stepNum ? "true" : "false");
       });
 
+      syncSummaryTabLock();
+
       const counterEl = document.getElementById("mw-counter");
       const nameEl = document.getElementById("mw-step-name");
       const fillEl = document.getElementById("mw-progress-fill");
-      if (counterEl) counterEl.textContent = `Etapa ${stepNum} de 4`;
+      if (counterEl) counterEl.textContent = `Etapa ${stepNum} de 5`;
       if (nameEl) nameEl.textContent = wizardStepLabels[stepNum] || "";
-      if (fillEl) fillEl.style.width = `${stepNum * 25}%`;
+      if (fillEl) fillEl.style.width = `${stepNum * 20}%`;
 
       if (shouldScroll && window.innerWidth <= 991) {
         const shell = document.getElementById("mobile-wizard-shell");
@@ -2488,6 +2672,34 @@
       state.userName = document.getElementById("user-name").value;
       state.userPhone = document.getElementById("user-phone").value;
       state.goal = document.getElementById("user-goal").value;
+
+      const sumNameRow = document.getElementById("sum-row-name");
+      const sumPhoneRow = document.getElementById("sum-row-phone");
+      const sumNameEl = document.getElementById("sum-name");
+      const sumPhoneEl = document.getElementById("sum-phone");
+      if (sumNameRow && sumNameEl) {
+        const cleanName = state.userName.trim();
+        sumNameRow.style.display = cleanName ? "flex" : "none";
+        sumNameEl.innerText = cleanName || "-";
+      }
+      if (sumPhoneRow && sumPhoneEl) {
+        const cleanPhone = state.userPhone.trim();
+        sumPhoneRow.style.display = cleanPhone ? "flex" : "none";
+        sumPhoneEl.innerText = cleanPhone || "-";
+      }
+
+      if (isPersonalDataReady()) {
+        clearStep4Validation();
+      }
+      syncSummaryTabLock();
+    }
+
+    function handleFormSubmit() {
+      if (window.innerWidth <= 991 && state.step < 5) {
+        advanceToSummaryStep();
+        return;
+      }
+      handleBookingSubmit();
     }
 
     async function handleBookingSubmit() {
@@ -2496,17 +2708,7 @@
       const name = nameInput.value.trim();
       const phone = phoneInput.value.trim();
 
-      if (!name) {
-        goToWizardStep(4);
-        alert("Por favor, preencha o seu nome completo.");
-        nameInput.focus();
-        return;
-      }
-
-      if (!phone || phone.replace(/\D/g, "").length < 10) {
-        goToWizardStep(4);
-        alert("Por favor, preencha um número de WhatsApp válido com DDD.");
-        phoneInput.focus();
+      if (!validateBeforeSummary(true)) {
         return;
       }
 
@@ -2598,6 +2800,7 @@ Podem confirmar minha vaga e me passar as orientações para o treino?`;
         '.exp-radio-label',
         '.wizard-btn-prev',
         '.wizard-btn-next',
+        '.summary-edit-back-btn',
         '.confirm-booking-btn',
         '.whatsapp-confirm-btn',
         '.close-modal-btn',
